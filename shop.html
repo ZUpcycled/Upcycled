@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Choose your hardware — UPcycled</title>
+  <meta name="description" content="Genuine reclaimed Intel and AMD processors, re-engineered into keychains. Pick your series and order in a few steps.">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Crect x='8' y='8' width='16' height='16' fill='none' stroke='%23F1F0EB' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23A78BFA'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+  /* =========================================================
+     UPcycled — shop page (self-contained: no other files needed)
+     ========================================================= */
+  :root {
+    --bg: #080808; --fg: #F1F0EB; --mut: #858585; --acc: #A78BFA;
+    --line: rgba(241, 240, 235, .16);
+    --gutter: clamp(20px, 5vw, 80px);
+    --ff-head: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --ff-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    --ff-hand: 'Permanent Marker', 'Caveat', 'Comic Sans MS', cursive;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--ff-head); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body.has-bar { padding-bottom: 120px; }
+  a { color: inherit; text-decoration: none; }
+  ul, ol { list-style: none; margin: 0; padding: 0; }
+  h1, h2, h3, p, dl, dd { margin: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  ::selection { background: var(--acc); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; }
+  .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  body::after { content: ''; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  .mono, .eyebrow, .tab, .badge, .status, .btn, .meta, .steps li, .legal, .bar-note { font-family: var(--ff-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .wrap { padding-inline: var(--gutter); max-width: 1500px; margin-inline: auto; }
+  .is-accent { color: var(--acc); }
+
+  /* Header */
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(8,8,8,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-weight: 600; font-size: 15px; letter-spacing: .22em; display: inline-flex; align-items: center; gap: 3px; min-height: 44px; }
+  .brand i { width: 6px; height: 6px; border-radius: 50%; background: var(--acc); margin-left: 4px; }
+  .back { font-family: var(--ff-mono); font-size: 12px; letter-spacing: .08em; color: var(--mut); padding: 12px 0; transition: color .25s; }
+  .back:hover { color: var(--acc); }
+
+  /* Intro */
+  .intro { padding-block: clamp(48px, 9vw, 120px) clamp(28px, 4vw, 48px); }
+  .eyebrow { font-size: 12px; color: var(--mut); margin-bottom: 22px; }
+  h1 { font-weight: 500; font-size: clamp(2.6rem, 8vw, 8rem); line-height: .94; letter-spacing: -.045em; }
+  .chalk { display: inline-block; font-family: var(--ff-hand); font-weight: 400; letter-spacing: 0; color: var(--acc); filter: url(#chalk); transform: rotate(-1.5deg); font-size: .95em; }
+  .lead { margin-top: 24px; color: var(--mut); font-size: clamp(1.05rem, 1.5vw, 1.35rem); max-width: 34rem; }
+
+  .steps { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 32px; font-size: 11px; color: var(--mut); }
+  .steps li { display: flex; gap: 10px; align-items: center; }
+  .steps b { color: var(--acc); font-weight: 500; }
+
+  .notice { margin-top: 28px; padding: 14px 16px; border: 1px solid var(--line); border-left: 2px solid var(--acc); max-width: 44rem; font-size: 14px; color: var(--mut); }
+  .notice b { color: var(--fg); font-weight: 500; }
+
+  /* Tabs */
+  .tabs-bar { position: sticky; top: 64px; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding-block: 14px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; min-height: 44px; padding: 0 18px; background: none; border: 1px solid var(--line); font-size: 12px; color: var(--mut); transition: color .25s, border-color .25s, background .25s; }
+  .tab:hover { color: var(--fg); border-color: var(--fg); }
+  .tab[aria-pressed="true"] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+
+  /* Series sections */
+  .series { padding-top: clamp(48px, 7vw, 96px); }
+  .series-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 32px; margin-bottom: 32px; }
+  .series h2 { font-weight: 500; font-size: clamp(1.8rem, 3.6vw, 3.4rem); letter-spacing: -.035em; line-height: 1; }
+  .series-sub { color: var(--mut); max-width: 26rem; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: clamp(20px, 2.4vw, 36px); }
+
+  /* Product card */
+  .card { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); transition: border-color .3s var(--ease), transform .4s var(--ease); background: rgba(255,255,255,.012); }
+  .card:hover { border-color: rgba(241,240,235,.4); }
+  .card.selected { border-color: var(--acc); }
+  .card.is-hit { animation: hit 1.6s var(--ease); }
+  @keyframes hit { 0%, 60% { box-shadow: 0 0 0 2px var(--acc); } 100% { box-shadow: 0 0 0 2px transparent; } }
+
+  /* IMAGE SLOT — each product looks for assets/images/shop/<id>.jpg (see data-src). Shows a designed placeholder until you add it. */
+  .media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #0d0d0e; border-bottom: 1px solid var(--line); }
+  .media::before { content: ''; position: absolute; inset: 0; opacity: .5;
+    background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 40px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 40px 100%,
+      radial-gradient(circle at 30% 25%, rgba(167,139,250,.12), transparent 55%); }
+  .media .ph { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 14px; color: var(--mut); font-family: var(--ff-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; text-align: center; padding: 16px; }
+  .media .ph svg { width: 34%; height: auto; opacity: .55; }
+  .media .ph span { border: 1px dashed var(--line); padding: 6px 8px; word-break: break-all; }
+  .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.5) brightness(.9); transition: transform 1s var(--ease), filter .6s; z-index: 1; }
+  .card:hover .media img { transform: scale(1.06); filter: none; }
+  .badge { position: absolute; left: 12px; top: 12px; z-index: 2; font-size: 10.5px; padding: 5px 8px; background: var(--bg); border: 1px solid var(--line); }
+  .badge b { color: var(--acc); font-weight: 500; }
+  .tick { position: absolute; right: 12px; top: 12px; z-index: 2; width: 28px; height: 28px; display: grid; place-items: center; background: var(--acc); color: var(--bg); font-weight: 600; opacity: 0; transform: scale(.6); transition: opacity .25s, transform .3s var(--ease); }
+  .card.selected .tick { opacity: 1; transform: none; }
+
+  .body { display: flex; flex-direction: column; gap: 10px; padding: 20px 20px 22px; flex: 1; }
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .name { font-weight: 500; font-size: clamp(1.4rem, 2vw, 1.8rem); letter-spacing: -.02em; line-height: 1.05; }
+  .price { font-family: var(--ff-mono); font-size: 1.25rem; white-space: nowrap; }
+  .family { font-family: var(--ff-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+  .desc { color: var(--mut); font-size: 15px; line-height: 1.5; }
+  .status { display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: var(--mut); margin-top: 2px; }
+  .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+  .status.soon i { background: none; border: 1px solid var(--mut); }
+
+  details { border-top: 1px solid var(--line); margin-top: 6px; }
+  summary { list-style: none; cursor: pointer; padding: 12px 0; min-height: 44px; display: flex; align-items: center; justify-content: space-between; font-family: var(--ff-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); transition: color .25s; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 16px; transition: transform .3s var(--ease); }
+  details[open] summary::after { transform: rotate(45deg); }
+  summary:hover { color: var(--acc); }
+  .meta { display: grid; gap: 8px; padding-bottom: 10px; font-size: 11px; }
+  .meta div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 10px; }
+  .meta dt { color: var(--mut); }
+  .meta dd { color: var(--fg); text-transform: none; letter-spacing: .02em; font-family: var(--ff-head); font-size: 13.5px; }
+  .meta .note { grid-template-columns: 1fr; color: var(--mut); font-size: 12px; text-transform: none; letter-spacing: 0; font-family: var(--ff-head); padding-top: 4px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; font-size: 12px; border: 1px solid var(--fg); background: none; color: var(--fg); transition: background .3s var(--ease), color .3s var(--ease), border-color .3s; }
+  .btn span { transition: transform .3s var(--ease); }
+  .btn:hover:not(:disabled) { background: var(--fg); color: var(--bg); }
+  .btn:hover:not(:disabled) span { transform: translate(3px, -3px); }
+  .btn:disabled { opacity: .35; cursor: not-allowed; }
+  .pick { margin-top: auto; width: 100%; }
+  .card.selected .pick { background: var(--acc); border-color: var(--acc); color: var(--bg); }
+
+  /* Order bar */
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; background: rgba(8,8,8,.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--acc); transform: translateY(110%); transition: transform .5s var(--ease); padding-bottom: env(safe-area-inset-bottom); }
+  .bar.show { transform: none; }
+  .bar-in { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; padding-block: 16px; flex-wrap: wrap; }
+  .bar-info { display: grid; gap: 2px; min-width: 0; }
+  .bar-name { font-weight: 500; font-size: 1.15rem; letter-spacing: -.01em; }
+  .bar-sum { display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: var(--ff-mono); font-size: 12px; color: var(--mut); }
+  .bar-sum b { color: var(--fg); font-weight: 500; }
+  .bar-actions { display: flex; align-items: center; gap: 12px; }
+  .clear { background: none; border: 0; min-height: 44px; padding: 0 8px; font-family: var(--ff-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+  .clear:hover { color: var(--fg); }
+  .go { background: var(--acc); border-color: var(--acc); color: var(--bg); min-height: 52px; padding: 0 28px; }
+  .go:hover:not(:disabled) { background: var(--fg); border-color: var(--fg); }
+
+  /* Footer */
+  .foot { margin-top: clamp(64px, 9vw, 130px); border-top: 1px solid var(--line); padding-block: 36px 40px; display: grid; gap: 22px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 32px; }
+  .facts p { font-size: 14px; color: var(--mut); }
+  .facts b { display: block; color: var(--fg); font-weight: 500; font-family: var(--ff-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+  .legal { font-size: 10.5px; line-height: 1.7; color: var(--mut); max-width: 62rem; text-transform: none; letter-spacing: .03em; }
+
+  /* Reveal (content stays visible without JS / reduced motion) */
+  .js .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .js .rv.in { opacity: 1; transform: none; }
+
+
+  /* ---- Continuity with the story: 3D stage, directional reveals, closing line ---- */
+  .intro-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
+  .stage { position: relative; height: clamp(340px, 62vh, 620px); }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1s var(--ease); touch-action: pan-y; }
+  .stage.live canvas { opacity: 1; }
+  .stage .fb { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; }
+  .stage .fb svg { height: 80%; width: auto; }
+  .stage.no-webgl .fb { display: flex; }
+  .stage.no-webgl canvas { display: none; }
+  .corner { position: absolute; width: 14px; height: 14px; border: 0 solid var(--line); pointer-events: none; }
+  .corner.tl { left: 0; top: 0; border-width: 1px 0 0 1px; } .corner.tr { right: 0; top: 0; border-width: 1px 1px 0 0; }
+  .corner.bl { left: 0; bottom: 0; border-width: 0 0 1px 1px; } .corner.br { right: 0; bottom: 0; border-width: 0 1px 1px 0; }
+  .lbl { position: absolute; font-family: var(--ff-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); white-space: nowrap; }
+  .lbl-tl { left: 0; top: -22px; } .lbl-tr { right: 0; top: -22px; color: var(--acc); }
+  .lbl-bl { left: 0; bottom: -22px; } .lbl-br { right: 0; bottom: -22px; }
+
+  .js .rv[data-from="left"]   { transform: translateX(-9vw); }
+  .js .rv[data-from="right"]  { transform: translateX(9vw); }
+  .js .rv[data-from="bottom"] { transform: translateY(8vh); }
+  .js .rv.in { opacity: 1; transform: none; }
+  .js .rv { transition-delay: var(--d, 0s); }
+
+  .closer { margin-top: clamp(64px, 9vw, 130px); padding-top: clamp(40px, 6vw, 80px); border-top: 1px solid var(--line); }
+  .closer h2 { font-weight: 500; font-size: clamp(2.2rem, 7vw, 7.4rem); line-height: .94; letter-spacing: -.045em; }
+  .closer .chalk { font-size: .95em; }
+  .closer p { margin-top: 22px; color: var(--mut); max-width: 30rem; }
+  .closer + .foot { margin-top: clamp(40px, 6vw, 80px); }
+
+  @media (max-width: 860px) {
+    .intro-grid { grid-template-columns: 1fr; }
+    .stage { order: -1; height: min(46svh, 360px); margin-block: 28px 12px; }
+    .lbl { font-size: 9px; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .media { aspect-ratio: 1 / 1; }
+    .meta div { grid-template-columns: 1fr; gap: 2px; }
+    .bar-in { gap: 12px; padding-block: 12px; }
+    .bar-actions { width: 100%; }
+    .go { flex: 1; }
+    body.has-bar { padding-bottom: 170px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    .js .rv { opacity: 1; transform: none; }
+  }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+  <!-- Three.js from CDN (same version as the landing page) -->
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="chalk" x="-5%" y="-12%" width="110%" height="124%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="warp"/>
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="9" result="grain"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.85" result="dust"/>
+        <feComposite in="rough" in2="dust" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="UPcycled — home">UPCYCLED<i aria-hidden="true"></i></a>
+      <a class="back" href="index.html">← BACK TO THE STORY</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap intro">
+      <div class="intro-grid">
+        <div class="intro-copy">
+        <p class="eyebrow">/ THE SHOP</p>
+        <h1>CHOOSE YOUR<br><span class="chalk">HARDWARE.</span></h1>
+        <p class="lead">Recovered technology. Reimagined as everyday objects.</p>
+  
+        <ol class="steps" aria-label="How ordering works">
+          <li><b>01</b> Pick your series</li>
+          <li><b>02</b> Sign in with your email</li>
+          <li><b>03</b> Share your delivery details</li>
+        </ol>
+  
+        <p class="notice"><b>Pilot batch.</b> Each piece is made from a genuine reclaimed processor, so supply is limited and the exact model varies. We confirm the exact processor with you before you pay.</p>
+  </div>
+      <div class="stage" id="stage">
+        <canvas id="stage-gl" aria-label="Interactive 3D keychain" role="img"></canvas>
+        <div class="fb" aria-hidden="true">
+          <svg viewBox="0 0 240 320" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="120" cy="52" r="40" stroke="#858585"/><rect x="96" y="82" width="48" height="34" rx="14" stroke="#F1F0EB"/>
+            <rect x="30" y="100" width="180" height="180" rx="16" stroke="#F1F0EB"/><rect x="46" y="116" width="148" height="148" rx="6" stroke="#858585"/>
+            <rect x="76" y="146" width="88" height="88" rx="6" stroke="#F1F0EB" fill="rgba(241,240,235,.06)"/><path d="M52 124 L68 124 L52 140 Z" fill="#A78BFA" stroke="none"/>
+          </svg>
+        </div>
+        <i class="corner tl" aria-hidden="true"></i><i class="corner tr" aria-hidden="true"></i><i class="corner bl" aria-hidden="true"></i><i class="corner br" aria-hidden="true"></i>
+        <span class="lbl lbl-tl">FIG. 01 — YOUR OBJECT</span><span class="lbl lbl-tr">OBJECT 001</span>
+        <span class="lbl lbl-bl">RECLAIMED HARDWARE</span><span class="lbl lbl-br">MOVE YOUR CURSOR</span>
+      </div>
+      </div>
+    </section>
+
+    <div class="tabs-bar">
+      <div class="wrap">
+        <div class="tabs" role="group" aria-label="Filter by series">
+          <button class="tab" type="button" data-f="all" aria-pressed="true">All objects</button>
+          <button class="tab" type="button" data-f="intel" aria-pressed="false">Intel series</button>
+          <button class="tab" type="button" data-f="amd" aria-pressed="false">AMD series</button>
+          <button class="tab" type="button" data-f="pro" aria-pressed="false">Pro series</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap" id="catalogue" aria-live="polite">
+      <noscript><p class="lead">Please enable JavaScript to browse the shop.</p></noscript>
+    </div>
+
+    <section class="wrap closer" aria-label="Closing statement">
+      <h2 class="rv" data-from="left">OLD HARDWARE.<br>NEW <span class="chalk">IDENTITY.</span></h2>
+      <p class="rv" data-from="bottom" style="--d:.15s">Technology deserves a second life. Choose yours above.</p>
+    </section>
+
+    <footer class="wrap foot">
+      <div class="facts">
+        <p><b>Shipping</b>Flat ₹89 across India, charged separately from the product price. We ship to Indian PIN codes only.</p>
+        <p><b>What you get</b>A physical accessory made with a genuine reclaimed processor. It is not a working processor and is not sold as computer hardware.</p>
+        <p><b>Every piece is different</b>Exact processor model, condition and form (complete package or fragment) are disclosed before you pay.</p>
+      </div>
+      <p class="legal">UPcycled is an independent brand. It is not affiliated with, endorsed by or sponsored by Intel or AMD. Intel, Intel Core, AMD and Ryzen are trademarks of their respective owners and are used only to describe the reclaimed hardware used. Prices are initial launch prices in Indian rupees (INR).</p>
+    </footer>
+  </main>
+
+  <!-- Order bar: appears as soon as a product is selected -->
+  <aside class="bar" id="bar" aria-label="Your selection">
+    <div class="wrap bar-in">
+      <div class="bar-info">
+        <span class="bar-name" id="barName">—</span>
+        <span class="bar-sum"><span>Product <b id="barPrice">—</b></span><span>Shipping <b id="barShip">—</b></span><span>Total <b id="barTotal" class="is-accent">—</b></span></span>
+      </div>
+      <div class="bar-actions">
+        <button class="clear" id="clear" type="button">Clear</button>
+        <button class="btn go" id="go" type="button">CONTINUE <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ================= SETTINGS YOU MAY EDIT ================= */
+    const SHIPPING = 89;                                   // flat shipping in ₹ (initial assumption)
+    const NEXT_PAGE = 'login.html';                        // page opened by "Continue" (the sign-in page, built in step 3)
+    const IMAGE_FOLDER = 'assets/images/shop/';            // product photos live here: <id>.jpg  (e.g. intel-i5.jpg)
+
+    /* Availability per product:
+         'limited' = available in the pilot batch (order allowed)
+         'soon'    = not sourced yet (shown, but cannot be ordered)
+         'sold'    = sold out (cannot be ordered)
+       Change a word below when your stock changes. Only list a product as 'limited' once you have a real part for it. */
+    const P = [
+      { id: 'intel-legacy', group: 'intel', n: '01', name: 'Legacy',   family: 'Intel · Legacy Series', price: 649, status: 'limited',
+        desc: 'Give old computing hardware a new identity. A nostalgic piece of technology transformed into an everyday collectible.',
+        covers: 'Intel Pentium, Celeron and other suitable older-generation Intel processors', eg: 'Pentium G-series, Celeron G-series' },
+      { id: 'intel-i3', group: 'intel', n: '02', name: 'Core i3', family: 'Intel · Core i3 Series', price: 699, status: 'limited',
+        desc: 'Your first step into processor collectibles. Genuine recovered hardware, transformed into something worth carrying.',
+        covers: 'Genuine Intel Core i3 desktop processors in acceptable physical condition', eg: 'i3-3220, i3-4130, i3-6100, i3-8100' },
+      { id: 'intel-i5', group: 'intel', n: '03', name: 'Core i5', family: 'Intel · Core i5 Series', price: 749, status: 'limited',
+        desc: 'The enthusiast favourite. A piece of computer history re-engineered into a distinctive everyday accessory.',
+        covers: 'Genuine Intel Core i5 desktop processors', eg: 'i5-3470, i5-4590, i5-6500, i5-8400' },
+      { id: 'intel-i7', group: 'intel', n: '04', name: 'Core i7', family: 'Intel · Core i7 Series', price: 799, status: 'limited',
+        desc: 'Made for people who appreciate performance, engineering and the culture of computing.',
+        covers: 'Genuine Intel Core i7 desktop processors', eg: 'i7-3770, i7-4770, i7-6700, i7-8700' },
+
+      { id: 'amd-ryzen3', group: 'amd', n: '01', name: 'Ryzen 3', family: 'AMD · Ryzen 3 Series', price: 699, status: 'limited',
+        desc: 'AMD heritage, reintroduced as an everyday collectible.',
+        covers: 'Genuine AMD Ryzen 3 desktop processors', eg: 'Ryzen 3 1200, 2200G, 3100, 3200G' },
+      { id: 'amd-ryzen5', group: 'amd', n: '02', name: 'Ryzen 5', family: 'AMD · Ryzen 5 Series', price: 749, status: 'limited',
+        desc: 'A favourite among AMD enthusiasts, transformed into a unique piece of technology-inspired design.',
+        covers: 'Genuine AMD Ryzen 5 desktop processors', eg: 'Ryzen 5 1600, 2600, 3600, 5600G' },
+      { id: 'amd-ryzen7', group: 'amd', n: '03', name: 'Ryzen 7', family: 'AMD · Ryzen 7 Series', price: 799, status: 'limited',
+        desc: 'For people who appreciate AMD hardware and the engineering behind it.',
+        covers: 'Genuine AMD Ryzen 7 desktop processors', eg: 'Ryzen 7 1700, 2700, 3700X, 5700G' },
+
+      { id: 'intel-pro', group: 'pro', n: '01', name: 'Intel Pro', family: 'Pro Series · Intel', price: 849, status: 'limited',
+        desc: 'The premium Intel edition. A distinctive reclaimed processor transformed into a statement accessory.',
+        covers: 'Genuine Intel Core i9 processors and selected premium Intel processors', eg: 'i9-9900K, i9-10900' },
+      { id: 'amd-pro', group: 'pro', n: '02', name: 'AMD Pro', family: 'Pro Series · AMD', price: 849, status: 'soon',
+        desc: 'The premium Ryzen edition. A distinctive piece for enthusiasts who want something different.',
+        covers: 'Genuine AMD Ryzen 9 processors and selected premium AMD processors', eg: 'Ryzen 9 3900X, 5900X' }
+    ];
+    /* Once you have verified the exact processor for a product, add  model: 'Core i5-6500'  to it and it shows on the card. */
+
+    const GROUPS = [
+      { key: 'intel', num: '01', title: 'Intel Series', sub: 'From the origins of modern computing to the enthusiast favourites.' },
+      { key: 'amd',   num: '02', title: 'AMD Series',   sub: 'Ryzen heritage, reintroduced as everyday objects.' },
+      { key: 'pro',   num: '03', title: 'Pro Series',   sub: 'The premium editions. Choose Intel Pro or AMD Pro.' }
+    ];
+    const STATUS = {
+      limited: { text: 'Limited pilot batch', cls: '' },
+      soon:    { text: 'Not yet available · sourcing', cls: 'soon' },
+      sold:    { text: 'Sold out', cls: 'soon' }
+    };
+    /* ========================================================= */
+
+    const $ = (s, c = document) => c.querySelector(s);
+    const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+    const inr = (n) => '₹' + n.toLocaleString('en-IN');
+    const orderable = (p) => p.status === 'limited';
+    const store = {
+      get() { try { return JSON.parse(localStorage.getItem('upcycled_order') || 'null'); } catch (e) { return null; } },
+      set(v) { try { v ? localStorage.setItem('upcycled_order', JSON.stringify(v)) : localStorage.removeItem('upcycled_order'); } catch (e) { /* storage blocked: selection still works on this page */ } }
+    };
+
+    let filter = 'all';
+    let selectedId = null;
+
+    const chipSvg = '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="22" y="22" width="76" height="76" rx="6"/><rect x="38" y="38" width="44" height="44" rx="3"/><path d="M34 12v10M50 12v10M70 12v10M86 12v10M34 98v10M50 98v10M70 98v10M86 98v10M12 34h10M12 50h10M12 70h10M12 86h10M98 34h10M98 50h10M98 70h10M98 86h10"/></svg>';
+
+    function card(p, i) {
+      const st = STATUS[p.status] || STATUS.limited;
+      const can = orderable(p);
+      const img = IMAGE_FOLDER + p.id + '.jpg';
+      return `
+      <article class="card rv" id="${p.id}" data-id="${p.id}" data-from="${['left','bottom','right'][i % 3]}" style="--d:${(i % 3) * 0.08}s">
+        <div class="media">
+          <div class="ph">${chipSvg}<span>${img}</span></div>
+          <img src="${img}" alt="${p.family} keychain made from a reclaimed processor" loading="lazy" decoding="async" width="1200" height="1500" onerror="this.remove()">
+          <span class="badge"><b>${p.n}</b> · ${p.group === 'pro' ? 'PRO' : p.group.toUpperCase()}</span>
+          <span class="tick" aria-hidden="true">✓</span>
+        </div>
+        <div class="body">
+          <div class="top"><h3 class="name">${p.name}</h3><span class="price">${inr(p.price)}</span></div>
+          <p class="family">${p.family}</p>
+          <p class="desc">${p.desc}</p>
+          <p class="status ${st.cls}"><i></i>${st.text}</p>
+          <details>
+            <summary>Product details</summary>
+            <dl class="meta">
+              <div><dt>Made from</dt><dd>${p.covers}</dd></div>
+              <div><dt>Exact model</dt><dd>${p.model ? p.model : 'Confirmed with you before you pay'}</dd></div>
+              <div><dt>Examples</dt><dd>${p.eg} <em>(examples only, not a guarantee)</em></dd></div>
+              <div><dt>Condition</dt><dd>Pre-owned processor, cosmetic wear possible. Condition is disclosed for your piece.</dd></div>
+              <div><dt>Form</dt><dd>Complete processor package or a component fragment, as disclosed for your piece.</dd></div>
+              <div><dt>Build</dt><dd>Mounting frame, chain and keyring.</dd></div>
+              <div class="note"><dd>A non-functional accessory. It is not a working processor and is not sold as computer hardware.</dd></div>
+            </dl>
+          </details>
+          <button class="btn pick" type="button" data-pick="${p.id}" aria-pressed="false" ${can ? '' : 'disabled'}>${can ? 'SELECT THIS <span aria-hidden="true">↗</span>' : (p.status === 'sold' ? 'SOLD OUT' : 'NOT YET AVAILABLE')}</button>
+        </div>
+      </article>`;
+    }
+
+    function render() {
+      const root = $('#catalogue');
+      const html = GROUPS.filter((g) => filter === 'all' || filter === g.key).map((g) => `
+        <section class="series" aria-labelledby="h-${g.key}">
+          <div class="series-head rv" data-from="left">
+            <div><p class="eyebrow" style="margin-bottom:10px">/ ${g.num} — ${g.title.toUpperCase()}</p><h2 id="h-${g.key}">${g.title}</h2></div>
+            <p class="series-sub">${g.sub}</p>
+          </div>
+          <div class="grid">${P.filter((p) => p.group === g.key).map((p, i) => card(p, i)).join('')}</div>
+        </section>`).join('');
+      root.innerHTML = html;
+      reveal();
+      paint();
+    }
+
+    /* Reflect the current selection on cards + order bar */
+    function paint() {
+      $$('.card').forEach((c) => {
+        const on = c.dataset.id === selectedId;
+        c.classList.toggle('selected', on);
+        const b = $('.pick', c);
+        if (!b || b.disabled) return;
+        b.setAttribute('aria-pressed', String(on));
+        b.innerHTML = on ? 'SELECTED ✓' : 'SELECT THIS <span aria-hidden="true">↗</span>';
+      });
+      const p = P.find((x) => x.id === selectedId);
+      const bar = $('#bar');
+      bar.classList.toggle('show', !!p);
+      document.body.classList.toggle('has-bar', !!p);
+      if (p) {
+        $('#barName').textContent = p.name + ' — ' + p.family.split('·')[0].trim() + ' keychain';
+        $('#barPrice').textContent = inr(p.price);
+        $('#barShip').textContent = inr(SHIPPING);
+        $('#barTotal').textContent = inr(p.price + SHIPPING);
+      }
+    }
+
+    function select(id) {
+      const p = P.find((x) => x.id === id);
+      if (!p || !orderable(p)) return;
+      selectedId = selectedId === id ? null : id;      // tap again to unselect
+      const q = P.find((x) => x.id === selectedId);
+      store.set(q ? { id: q.id, name: q.name, family: q.family, group: q.group, price: q.price, shipping: SHIPPING, total: q.price + SHIPPING, at: Date.now() } : null);
+      paint();
+      if (q) window.dispatchEvent(new CustomEvent('upc:select', { detail: q.id }));   // makes the 3D keychain spin
+    }
+
+    /* Events */
+    document.addEventListener('click', (e) => {
+      const pick = e.target.closest('[data-pick]');
+      if (pick) return select(pick.dataset.pick);
+      const tab = e.target.closest('.tab');
+      if (tab) { setFilter(tab.dataset.f); }
+    });
+    $('#clear').addEventListener('click', () => { selectedId = null; store.set(null); paint(); });
+    $('#go').addEventListener('click', () => {
+      const p = P.find((x) => x.id === selectedId);
+      if (!p) return;
+      location.href = NEXT_PAGE + '?from=shop&item=' + encodeURIComponent(p.id);
+    });
+
+    function setFilter(f, silent) {
+      filter = f;
+      $$('.tab').forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.f === f)));
+      render();
+      if (!silent) { try { history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f); } catch (e) { /* ignore */ } }
+    }
+
+    function reveal() {
+      const els = $$('.rv');
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: 0.1 });
+        els.forEach((el) => io.observe(el));
+      } else { els.forEach((el) => el.classList.add('in')); }
+    }
+
+    /* Start: restore an earlier selection, and support links like shop.html#intel or shop.html#intel-i5 */
+    const saved = store.get();
+    if (saved && P.some((p) => p.id === saved.id && orderable(p))) selectedId = saved.id;
+    const h = decodeURIComponent(location.hash.slice(1));
+    const hitProduct = P.find((p) => p.id === h);
+    setFilter(['intel', 'amd', 'pro'].includes(h) ? h : (hitProduct ? 'all' : 'all'), true);
+    if (hitProduct) {
+      const el = document.getElementById(h);
+      if (el) { el.classList.add('in', 'is-hit'); setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250); }
+    }
+  })();
+  </script>
+  <script type="module">
+  /* 3D keychain in the hero. If Three.js or keychain.js can't load, a static drawing is shown instead. */
+  (async () => {
+    const stage = document.getElementById('stage'), canvas = document.getElementById('stage-gl');
+    if (!stage || !canvas) return;
+    const fail = () => stage.classList.add('no-webgl');
+    let THREE, RoomEnvironment, buildKeychain;
+    try {
+      THREE = await import('three');
+      ({ RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js'));
+      ({ buildKeychain } = await import('./keychain.js'));
+    } catch (e) { return fail(); }
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const small = matchMedia('(max-width: 860px)').matches;
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return fail(); }
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.75 : 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.35;
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); fail(); });
+
+    const scene = new THREE.Scene();
+    scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60); camera.position.set(0, 0, 11);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 0.7));
+    const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(3, 5, 7); scene.add(key);
+    const rim = new THREE.PointLight(0xA78BFA, 16, 0, 2); rim.position.set(-3.5, 1.5, 3); scene.add(rim);
+
+    /* holder = spin/position, swing = pivots from the keyring, model = centred + normalised to ~4 units tall */
+    const holder = new THREE.Group(), swing = new THREE.Group(); holder.add(swing); scene.add(holder);
+    const kc = buildKeychain(THREE, renderer, small);
+    const box = new THREE.Box3().setFromObject(kc.root), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+    const s = 3.9 / Math.max(size.y, size.x * 1.15, size.z), model = new THREE.Group();
+    kc.root.position.sub(c); model.add(kc.root); model.scale.setScalar(s);
+    const top = (size.y * s) / 2; swing.position.y = top; model.position.y = -top; swing.add(model);
+
+    const resize = () => { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+    new ResizeObserver(resize).observe(stage); resize();
+
+    const ptr = { x: 0, y: 0 };
+    addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; ptr.x = (e.clientX / innerWidth) * 2 - 1; ptr.y = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
+
+    let spinTarget = 0, spin = 0, ang = 0, angV = 0, vel = 0, lastY = scrollY, last = performance.now(), mx = 0, my = 0, grow = 0, visible = true, raf = 0;
+    addEventListener('upc:select', () => { spinTarget += Math.PI * 2; angV += 3; });     // picking a product spins the keychain
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+    function frame(now) {
+      raf = requestAnimationFrame(frame);
+      const dt = Math.min((now - last) / 1000, 0.05) || 0.016; last = now;
+      const t = now / 1000, y = scrollY;
+      vel += ((y - lastY) / dt - vel) * 0.2; lastY = y;
+      if (!reduce) { angV += (-24 * ang - 3.4 * angV + clamp(vel, -3500, 3500) * 0.0132) * dt; ang = clamp(ang + angV * dt, -0.6, 0.6); }
+      spin += (spinTarget - spin) * (reduce ? 1 : 1 - Math.exp(-dt * 3.2));
+      mx += (ptr.x - mx) * 0.06; my += (ptr.y - my) * 0.06;
+      grow = Math.min(1, grow + dt * 1.2);
+      const e = 1 - Math.pow(1 - grow, 3);
+      holder.position.y = reduce ? 0 : Math.sin(t * 0.9) * 0.08;
+      holder.scale.setScalar(0.4 + 0.6 * e);
+      holder.rotation.set(0.1 + my * 0.12, -0.4 + spin + mx * 0.5 + (reduce ? 0 : Math.sin(t * 0.5) * 0.12), 0);
+      swing.rotation.z = ang + (reduce ? 0 : Math.sin(t * 1.1) * 0.03);
+      renderer.render(scene, camera);
+    }
+    new IntersectionObserver(([en]) => {
+      visible = en.isIntersecting;
+      if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+      else if (!visible && raf) { cancelAnimationFrame(raf); raf = 0; }
+    }).observe(stage);
+    stage.classList.add('live');
+    raf = requestAnimationFrame(frame);
+  })();
+  </script>
+</body>
+</html>
