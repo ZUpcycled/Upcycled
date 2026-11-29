@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your details — UPcycled</title>
+  <meta name="description" content="Tell us where to send your UPcycled keychain. Delivery to Indian PIN codes only.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Crect x='8' y='8' width='16' height='16' fill='none' stroke='%23F1F0EB' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23A78BFA'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+  /* =========================================================
+     UPcycled — details page (self-contained: no other files needed)
+     ========================================================= */
+  :root {
+    --bg: #080808; --fg: #F1F0EB; --mut: #858585; --acc: #A78BFA;
+    --line: rgba(241, 240, 235, .16);
+    --gutter: clamp(20px, 5vw, 80px);
+    --ff-head: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --ff-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    --ff-hand: 'Permanent Marker', 'Caveat', 'Comic Sans MS', cursive;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 90px; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--ff-head); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  ul, ol { list-style: none; margin: 0; padding: 0; }
+  h1, h2, h3, p, dl, dd, fieldset { margin: 0; }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  ::selection { background: var(--acc); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; }
+  .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  body::after { content: ''; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .wrap { padding-inline: var(--gutter); max-width: 1400px; margin-inline: auto; }
+  .is-accent { color: var(--acc); }
+  .mono, .eyebrow, .lab, .btn, .chip span, .back, .hint, .err, .sum-row, .tag, .legend { font-family: var(--ff-mono); letter-spacing: .08em; text-transform: uppercase; }
+
+  /* Header */
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(8,8,8,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-weight: 600; font-size: 15px; letter-spacing: .22em; display: inline-flex; align-items: center; gap: 3px; min-height: 44px; }
+  .brand i { width: 6px; height: 6px; border-radius: 50%; background: var(--acc); margin-left: 4px; }
+  .back { font-size: 12px; color: var(--mut); padding: 12px 0; transition: color .25s; }
+  .back:hover { color: var(--acc); }
+
+  /* Layout */
+  .layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .8fr); gap: clamp(32px, 6vw, 100px); padding-block: clamp(40px, 7vw, 96px) 120px; align-items: start; }
+  .eyebrow { font-size: 12px; color: var(--mut); margin-bottom: 20px; }
+  h1 { font-weight: 500; font-size: clamp(2.6rem, 7vw, 6.6rem); line-height: .94; letter-spacing: -.045em; }
+  .chalk { display: inline-block; font-family: var(--ff-hand); font-weight: 400; letter-spacing: 0; color: var(--acc); filter: url(#chalk); transform: rotate(-1.5deg); font-size: .95em; }
+  .lead { margin-top: 20px; color: var(--mut); max-width: 32rem; font-size: clamp(1.02rem, 1.4vw, 1.25rem); }
+  .who { margin-top: 18px; font-family: var(--ff-mono); font-size: 12px; letter-spacing: .06em; color: var(--mut); }
+  .who b { color: var(--fg); font-weight: 500; }
+
+  .setup { margin-top: 22px; padding: 14px 16px; border: 1px dashed var(--acc); color: var(--fg); font-size: 14px; display: none; }
+  .setup b { color: var(--acc); font-weight: 500; }
+
+  /* Form */
+  form { margin-top: clamp(32px, 5vw, 56px); display: grid; gap: clamp(40px, 6vw, 72px); }
+  .group { display: grid; gap: 26px; }
+  .legend { display: flex; align-items: baseline; gap: 14px; font-size: 12px; color: var(--fg); padding-bottom: 14px; border-bottom: 1px solid var(--line); width: 100%; }
+  .legend b { color: var(--acc); font-weight: 500; }
+  .legend small { margin-left: auto; color: var(--mut); font-size: 10.5px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; }
+  .field { display: grid; gap: 6px; min-width: 0; }
+  .lab { font-size: 11px; color: var(--mut); display: flex; gap: 8px; align-items: baseline; }
+  .lab em { font-style: normal; color: var(--mut); opacity: .7; text-transform: none; letter-spacing: .02em; }
+  .ctl { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 12px 0; font-size: 18px; transition: border-color .25s; -webkit-appearance: none; appearance: none; }
+  .ctl::placeholder { color: rgba(133,133,133,.55); }
+  .ctl:hover { border-bottom-color: rgba(241,240,235,.4); }
+  .ctl:focus { outline: none; border-bottom-color: var(--acc); }
+  .ctl[readonly] { color: var(--mut); }
+  textarea.ctl { resize: vertical; min-height: 84px; line-height: 1.5; }
+  select.ctl { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23858585' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 4px center; padding-right: 26px; }
+  select option { background: #111; color: var(--fg); }
+  .with-prefix { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); transition: border-color .25s; }
+  .with-prefix:focus-within { border-bottom-color: var(--acc); }
+  .with-prefix span { font-family: var(--ff-mono); color: var(--mut); font-size: 15px; padding: 12px 0; }
+  .with-prefix .ctl { border: 0; padding-left: 0; }
+  .hint { font-size: 10.5px; color: var(--mut); min-height: 1.2em; }
+  .hint.ok { color: var(--acc); }
+  .err { font-size: 10.5px; color: var(--fg); display: none; }
+  .err::before { content: '✕ '; color: var(--acc); }
+  .field.bad .err { display: block; }
+  .field.bad .ctl, .field.bad .with-prefix { border-bottom-color: var(--acc); }
+
+  /* Chips (tap-to-choose answers) */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+  .chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); font-size: 11px; color: var(--mut); transition: color .25s, border-color .25s, background .25s; }
+  .chip:hover span { color: var(--fg); border-color: rgba(241,240,235,.4); }
+  .chip input:checked + span { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .chip input:focus-visible + span { outline: 2px solid var(--acc); outline-offset: 3px; }
+  .q { display: grid; gap: 12px; }
+  .q > .lab { color: var(--fg); }
+
+  /* Consents */
+  .check { display: grid; grid-template-columns: 24px 1fr; gap: 14px; align-items: start; font-size: 14.5px; color: var(--mut); cursor: pointer; }
+  .check input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; margin: 1px 0 0; border: 1px solid var(--mut); background: transparent; display: grid; place-items: center; cursor: pointer; transition: background .2s, border-color .2s; }
+  .check input::after { content: '✓'; font-size: 14px; font-weight: 600; color: var(--bg); transform: scale(0); transition: transform .2s var(--ease); }
+  .check input:checked { background: var(--acc); border-color: var(--acc); }
+  .check input:checked::after { transform: scale(1); }
+  .check b { color: var(--fg); font-weight: 500; }
+  .field.bad .check { color: var(--fg); }
+  .field.bad .check input { border-color: var(--acc); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 0 32px; font-size: 13px; border: 1px solid var(--acc); background: var(--acc); color: var(--bg); transition: background .3s var(--ease), border-color .3s, transform .3s var(--ease); }
+  .btn span { transition: transform .3s var(--ease); }
+  .btn:hover:not(:disabled) { background: var(--fg); border-color: var(--fg); }
+  .btn:hover:not(:disabled) span { transform: translate(3px, -3px); }
+  .btn:disabled { opacity: .5; cursor: wait; }
+  .btn--ghost { background: none; color: var(--fg); border-color: var(--fg); }
+  .btn--ghost:hover:not(:disabled) { background: var(--fg); color: var(--bg); }
+  .submit-note { font-family: var(--ff-mono); font-size: 10.5px; letter-spacing: .06em; color: var(--mut); text-transform: none; margin-top: 14px; max-width: 34rem; }
+  .fail { display: none; margin-top: 18px; padding: 14px 16px; border: 1px solid var(--acc); font-size: 14px; }
+  .fail a { color: var(--acc); text-decoration: underline; }
+
+  /* Summary panel */
+  .summary { position: sticky; top: 90px; border: 1px solid var(--line); padding: 26px; display: grid; gap: 14px; background: rgba(255,255,255,.012); }
+  .tag { font-size: 11px; color: var(--mut); display: flex; justify-content: space-between; gap: 12px; }
+  .tag a { color: var(--acc); }
+  .tag a:hover { color: var(--fg); }
+  .sum-name { font-weight: 500; font-size: clamp(1.8rem, 2.6vw, 2.6rem); letter-spacing: -.03em; line-height: 1; }
+  .sum-fam { font-family: var(--ff-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+  .sum-desc { color: var(--mut); font-size: 14.5px; }
+  .sum-rows { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 8px; }
+  .sum-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--mut); }
+  .sum-row b { color: var(--fg); font-weight: 500; }
+  .sum-row.total { color: var(--fg); font-size: 14px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; }
+  .sum-row.total b { color: var(--acc); font-size: 1.25rem; }
+  .sum-notes { display: grid; gap: 8px; font-size: 13px; color: var(--mut); border-top: 1px solid var(--line); padding-top: 14px; }
+  .sum-notes li { padding-left: 16px; position: relative; }
+  .sum-notes li::before { content: ''; position: absolute; left: 0; top: .6em; width: 6px; height: 1px; background: var(--acc); }
+
+  /* Empty + success states */
+  .panel { display: none; padding-block: clamp(80px, 14vw, 180px); }
+  .panel h1 { font-size: clamp(2.4rem, 6.4vw, 6rem); }
+  .panel .lead { margin-bottom: 32px; }
+  .oid { display: inline-block; margin-top: 26px; padding: 14px 18px; border: 1px solid var(--acc); font-family: var(--ff-mono); letter-spacing: .12em; font-size: 1.1rem; color: var(--acc); }
+  .next { margin-top: 36px; display: grid; gap: 18px; max-width: 34rem; }
+  .next li { display: grid; grid-template-columns: 2.4rem 1fr; color: var(--mut); font-size: 15.5px; }
+  .next b { font-family: var(--ff-mono); font-weight: 500; color: var(--acc); font-size: 12px; padding-top: 3px; }
+  .hp { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
+
+  .js .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .js .rv.in { opacity: 1; transform: none; }
+  .js .rv[data-from="left"] { transform: translateX(-7vw); }
+  .js .rv[data-from="right"] { transform: translateX(7vw); }
+  .js .rv.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding-bottom: 80px; }
+    .summary { position: static; order: -1; padding: 20px; }
+    .sum-desc, .sum-notes { display: none; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .row { grid-template-columns: 1fr; }
+    .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    .js .rv { opacity: 1; transform: none; }
+  }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="chalk" x="-5%" y="-12%" width="110%" height="124%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="warp"/>
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="9" result="grain"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.85" result="dust"/>
+        <feComposite in="rough" in2="dust" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="UPcycled — home">UPCYCLED<i aria-hidden="true"></i></a>
+      <a class="back" href="shop.html">← CHANGE PRODUCT</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Shown if nobody has picked a product yet -->
+    <section class="panel" id="empty">
+      <p class="eyebrow">/ NOTHING SELECTED</p>
+      <h1>CHOOSE YOUR <span class="chalk">HARDWARE.</span></h1>
+      <p class="lead">Pick a keychain first, then come back here to tell us where to send it.</p>
+      <a class="btn" href="shop.html">GO TO THE SHOP <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <!-- Shown after a successful submit -->
+    <section class="panel" id="done">
+      <p class="eyebrow">/ REQUEST RECEIVED</p>
+      <h1>THANK YOU, <span class="chalk" id="doneName">friend.</span></h1>
+      <p class="lead">Your order request is in. Nothing has been charged yet.</p>
+      <p class="oid" id="oid">UPC-000000-0000</p>
+      <ol class="next">
+        <li><b>01</b><span>We check that we have the right reclaimed processor for your pick.</span></li>
+        <li><b>02</b><span>We email you the <strong style="color:var(--fg);font-weight:500">exact processor model, its condition</strong> and how to pay. Check your inbox (and spam) for a message about your order ID.</span></li>
+        <li><b>03</b><span>After payment is confirmed, we make and ship your piece.</span></li>
+      </ol>
+      <p class="lead" style="margin-top:36px"><a class="btn btn--ghost" href="index.html">BACK TO THE STORY <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <div class="layout" id="main">
+      <section>
+        <p class="eyebrow rv" data-from="left">/ STEP 03 — YOUR DETAILS</p>
+        <h1 class="rv" data-from="left" style="transition-delay:.05s">YOUR <span class="chalk">DETAILS.</span></h1>
+        <p class="lead rv" data-from="left" style="transition-delay:.1s">Tell us where to send it. We use this only to process your order and to understand who we make things for.</p>
+        <p class="who" id="who" hidden></p>
+        <p class="setup" id="setup"><b>Setup needed (only you see this):</b> add your Web3Forms access key in <code>details.html</code> so orders reach your email. See <code>WEB3FORMS_KEY</code> near the top of the script.</p>
+
+        <form id="f" novalidate autocomplete="on">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <fieldset class="group rv" data-from="bottom">
+            <legend class="legend"><b>01</b> Contact <small>Required</small></legend>
+            <div class="field" data-f="name">
+              <label class="lab" for="name">Full name</label>
+              <input class="ctl" id="name" name="name" type="text" autocomplete="name" placeholder="As it should appear on the parcel" maxlength="80">
+              <span class="err" role="alert"></span>
+            </div>
+            <div class="field" data-f="email">
+              <label class="lab" for="email">Email</label>
+              <input class="ctl" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="120">
+              <span class="err" role="alert"></span>
+            </div>
+            <div class="row">
+              <div class="field" data-f="phone">
+                <label class="lab" for="phone">Primary mobile</label>
+                <div class="with-prefix"><span>+91</span><input class="ctl" id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="numeric" placeholder="98765 43210" maxlength="14"></div>
+                <span class="err" role="alert"></span>
+              </div>
+              <div class="field" data-f="phone2">
+                <label class="lab" for="phone2">Secondary mobile <em>(a different number, in case we can’t reach you)</em></label>
+                <div class="with-prefix"><span>+91</span><input class="ctl" id="phone2" name="phone2" type="tel" inputmode="numeric" placeholder="91234 56780" maxlength="14"></div>
+                <span class="err" role="alert"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="group rv" data-from="bottom">
+            <legend class="legend"><b>02</b> Delivery <small>India only</small></legend>
+            <div class="field" data-f="addr1">
+              <label class="lab" for="addr1">Address line 1</label>
+              <input class="ctl" id="addr1" name="address_line_1" type="text" autocomplete="address-line1" placeholder="House / flat no., building, street" maxlength="120">
+              <span class="err" role="alert"></span>
+            </div>
+            <div class="row">
+              <div class="field" data-f="addr2">
+                <label class="lab" for="addr2">Address line 2 <em>(optional)</em></label>
+                <input class="ctl" id="addr2" name="address_line_2" type="text" autocomplete="address-line2" placeholder="Area, locality" maxlength="120">
+                <span class="err" role="alert"></span>
+              </div>
+              <div class="field" data-f="landmark">
+                <label class="lab" for="landmark">Landmark <em>(optional)</em></label>
+                <input class="ctl" id="landmark" name="landmark" type="text" placeholder="Near…" maxlength="80">
+                <span class="err" role="alert"></span>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field" data-f="pin">
+                <label class="lab" for="pin">PIN code</label>
+                <input class="ctl" id="pin" name="pin_code" type="text" autocomplete="postal-code" inputmode="numeric" placeholder="6 digits" maxlength="6">
+                <span class="hint" id="pinHint"></span>
+                <span class="err" role="alert"></span>
+              </div>
+              <div class="field" data-f="city">
+                <label class="lab" for="city">City / district</label>
+                <input class="ctl" id="city" name="city" type="text" autocomplete="address-level2" maxlength="60">
+                <span class="err" role="alert"></span>
+              </div>
+            </div>
+            <div class="field" data-f="state">
+              <label class="lab" for="state">State / UT</label>
+              <select class="ctl" id="state" name="state" autocomplete="address-level1"><option value="">Select your state or UT</option></select>
+              <span class="err" role="alert"></span>
+            </div>
+            <div class="field" data-f="note">
+              <label class="lab" for="note">Anything we should know? <em>(optional)</em></label>
+              <textarea class="ctl" id="note" name="order_note" maxlength="400" placeholder="Delivery instructions, a preference, a question…"></textarea>
+              <span class="err" role="alert"></span>
+            </div>
+          </fieldset>
+
+          <fieldset class="group rv" data-from="bottom">
+            <legend class="legend"><b>03</b> About you <small>Optional · tap to answer</small></legend>
+            <div class="q">
+              <span class="lab" id="q1">What describes you best?</span>
+              <div class="chips" role="radiogroup" aria-labelledby="q1" data-q="identity"></div>
+            </div>
+            <div class="q">
+              <span class="lab" id="q2">Age group</span>
+              <div class="chips" role="radiogroup" aria-labelledby="q2" data-q="age_group"></div>
+            </div>
+            <div class="q">
+              <span class="lab" id="q3">Intel or AMD — which do you carry?</span>
+              <div class="chips" role="radiogroup" aria-labelledby="q3" data-q="brand_preference"></div>
+            </div>
+            <div class="q">
+              <span class="lab" id="q4">Is this a gift?</span>
+              <div class="chips" role="radiogroup" aria-labelledby="q4" data-q="is_gift"></div>
+            </div>
+            <div class="q">
+              <span class="lab" id="q5">How did you find UPcycled?</span>
+              <div class="chips" role="radiogroup" aria-labelledby="q5" data-q="discovery"></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="group rv" data-from="bottom">
+            <legend class="legend"><b>04</b> Confirm <small>Required</small></legend>
+            <div class="field" data-f="c_age">
+              <label class="check"><input type="checkbox" id="c_age" name="confirm_18_plus"><span>I am <b>18 years or older</b>.</span></label>
+              <span class="err" role="alert"></span>
+            </div>
+            <div class="field" data-f="c_prod">
+              <label class="check"><input type="checkbox" id="c_prod" name="confirm_accessory"><span>I understand this is an <b>accessory made from a reclaimed processor</b>. It is not a working processor, and the <b>exact model and condition will be confirmed with me before I pay</b>.</span></label>
+              <span class="err" role="alert"></span>
+            </div>
+            <div class="field" data-f="c_data">
+              <label class="check"><input type="checkbox" id="c_data" name="confirm_data_use"><span>I agree that UPcycled may use these details to process and deliver my order, and to contact me about it.</span></label>
+              <span class="err" role="alert"></span>
+            </div>
+            <div>
+              <button class="btn" id="submit" type="submit">SEND MY ORDER REQUEST <span aria-hidden="true">↗</span></button>
+              <p class="submit-note">This sends a request, not a payment. We confirm availability and the exact processor with you first.</p>
+              <p class="fail" id="fail" role="alert"></p>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+
+      <aside class="summary rv" data-from="right" aria-label="Your selection">
+        <p class="tag"><span>YOUR PICK</span><a href="shop.html">CHANGE</a></p>
+        <h2 class="sum-name" id="sName">—</h2>
+        <p class="sum-fam" id="sFam">—</p>
+        <p class="sum-desc" id="sDesc"></p>
+        <div class="sum-rows">
+          <p class="sum-row"><span>Product</span><b id="sPrice">—</b></p>
+          <p class="sum-row"><span>Shipping (India)</span><b id="sShip">—</b></p>
+          <p class="sum-row total"><span>Total</span><b id="sTotal">—</b></p>
+        </div>
+        <ul class="sum-notes">
+          <li>We ship to Indian PIN codes only.</li>
+          <li>Made with a genuine reclaimed processor. A non-functional accessory.</li>
+          <li>Exact model confirmed with you before payment.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ================= SETTINGS YOU MUST / MAY EDIT ================= */
+    const WEB3FORMS_KEY = 'PASTE_YOUR_WEB3FORMS_KEY_HERE';  // free key from web3forms.com (sent to your email). Orders are emailed to the address you register there.
+    const OWNER_EMAIL   = 'hello@upcycled.example';          // only used for the "email us instead" backup link if sending fails
+    const REQUIRE_LOGIN = false;                             // set to true once login.html exists (step 3)
+    const LOGIN_PAGE    = 'login.html';
+    /* ================================================================= */
+
+    const $ = (s, c = document) => c.querySelector(s);
+    const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+    const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
+    const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+    const write = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } };
+    const keySet = WEB3FORMS_KEY && !/^PASTE_/.test(WEB3FORMS_KEY);
+
+    /* Short description for the summary (same wording as the shop) */
+    const DESC = {
+      'intel-legacy': 'A nostalgic piece of technology transformed into an everyday collectible.',
+      'intel-i3': 'Genuine recovered hardware, transformed into something worth carrying.',
+      'intel-i5': 'A piece of computer history re-engineered into a distinctive everyday accessory.',
+      'intel-i7': 'Made for people who appreciate performance, engineering and the culture of computing.',
+      'intel-pro': 'The premium Intel edition. A distinctive reclaimed processor transformed into a statement accessory.',
+      'amd-ryzen3': 'AMD heritage, reintroduced as an everyday collectible.',
+      'amd-ryzen5': 'A favourite among AMD enthusiasts, transformed into a unique piece of technology-inspired design.',
+      'amd-ryzen7': 'For people who appreciate AMD hardware and the engineering behind it.',
+      'amd-pro': 'The premium Ryzen edition. A distinctive piece for enthusiasts who want something different.'
+    };
+
+    const STATES = ['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'];
+    $('#state').insertAdjacentHTML('beforeend', STATES.map((s) => `<option>${s}</option>`).join(''));
+
+    /* Tap-to-answer questions (all optional) */
+    const QUESTIONS = {
+      identity: ['PC builder', 'Gamer', 'Student / engineer', 'Fashion & streetwear', 'Gift buyer', 'Something else'],
+      age_group: ['18–24', '25–30', '31–35', '36+'],
+      brand_preference: ['Intel', 'AMD', 'Both', 'Neither'],
+      is_gift: ['Yes', 'No'],
+      discovery: ['Instagram', 'YouTube', 'Reddit', 'A friend', 'Search', 'Somewhere else']
+    };
+    $$('.chips').forEach((box) => {
+      const q = box.dataset.q;
+      box.innerHTML = QUESTIONS[q].map((v) => `<label class="chip"><input type="radio" name="${q}" value="${v}"><span>${v}</span></label>`).join('');
+    });
+    /* tap a selected chip again to clear it */
+    document.addEventListener('click', (e) => {
+      const inp = e.target.closest('.chip input');
+      if (!inp) return;
+      if (inp.dataset.was === '1') { inp.checked = false; inp.dataset.was = '0'; return; }
+      $$(`input[name="${inp.name}"]`).forEach((r) => { r.dataset.was = '0'; });
+      inp.dataset.was = '1';
+    });
+
+    /* ---- Guards: need a chosen product (and, later, a signed-in user) ---- */
+    const order = read('upcycled_order');
+    const user = read('upcycled_user');
+    if (REQUIRE_LOGIN && !user) { location.replace(LOGIN_PAGE + '?next=details.html'); return; }
+    if (!order || !order.id) { $('#main').style.display = 'none'; $('#empty').style.display = 'block'; return; }
+
+    $('#sName').textContent = order.name;
+    $('#sFam').textContent = order.family;
+    $('#sDesc').textContent = DESC[order.id] || '';
+    $('#sPrice').textContent = inr(order.price);
+    $('#sShip').textContent = inr(order.shipping);
+    $('#sTotal').textContent = inr(order.price + order.shipping);
+    if (!keySet) $('#setup').style.display = 'block';
+
+    if (user && user.email) {
+      const em = $('#email'); em.value = user.email; em.readOnly = true;
+      const who = $('#who'); who.hidden = false;
+      who.innerHTML = 'Signed in as <b>' + (user.username ? '@' + String(user.username).replace(/[<>&]/g, '') : '') + '</b> · ' + String(user.email).replace(/[<>&]/g, '');
+    }
+
+    /* ---- Validation ---- */
+    const digits = (v) => v.replace(/[\s\-()]/g, '').replace(/^(\+?91|0)(?=\d{10}$)/, '');
+    const validMobile = (v) => /^[6-9]\d{9}$/.test(digits(v));
+    let pinStatus = 'unknown';       // 'ok' | 'notfound' | 'unknown' (lookup service unreachable)
+    const rules = {
+      name:  (v) => v.trim().length >= 2 ? '' : 'Please enter your full name.',
+      email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email address.',
+      phone: (v) => validMobile(v) ? '' : 'Enter a valid 10-digit Indian mobile number.',
+      phone2:(v) => !validMobile(v) ? 'Enter a second 10-digit mobile number.' : (digits(v) === digits($('#phone').value) ? 'This must be different from your primary number.' : ''),
+      addr1: (v) => v.trim().length >= 6 ? '' : 'Please enter your house / flat number and street.',
+      pin:   (v) => !/^[1-9]\d{5}$/.test(v.trim()) ? 'Enter a valid 6-digit Indian PIN code.' : (pinStatus === 'notfound' ? 'We couldn’t find this PIN code. Please check it.' : ''),
+      city:  (v) => v.trim().length >= 2 ? '' : 'Please enter your city or district.',
+      state: (v) => v ? '' : 'Please choose your state or UT.',
+      c_age: () => $('#c_age').checked ? '' : 'Please confirm you are 18 or older.',
+      c_prod:() => $('#c_prod').checked ? '' : 'Please confirm you understand what you are buying.',
+      c_data:() => $('#c_data').checked ? '' : 'Please agree so we can process your order.'
+    };
+    const inputOf = (k) => ({ c_age: $('#c_age'), c_prod: $('#c_prod'), c_data: $('#c_data') }[k] || $('#' + k));
+    function check(k, show = true) {
+      const msg = rules[k](inputOf(k).type === 'checkbox' ? '' : inputOf(k).value);
+      const f = $(`.field[data-f="${k}"]`);
+      if (show) { f.classList.toggle('bad', !!msg); $('.err', f).textContent = msg; if (!msg) f.classList.remove('bad'); }
+      return msg;
+    }
+    Object.keys(rules).forEach((k) => {
+      const el = inputOf(k);
+      el.addEventListener('blur', () => { if (el.type !== 'checkbox' && el.value !== '') check(k); });
+      el.addEventListener('input', () => { if ($(`.field[data-f="${k}"]`).classList.contains('bad')) check(k); });
+      el.addEventListener('change', () => { if (el.type === 'checkbox' || el.tagName === 'SELECT') check(k); });
+    });
+    $('#phone').addEventListener('input', () => { if ($('#phone2').value) check('phone2', $('.field[data-f="phone2"]').classList.contains('bad')); });
+
+    /* ---- PIN code lookup (India Post, free). Fills city + state. If the service is down, the form still works. ---- */
+    const norm = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z ]/g, '').trim();
+    const ALIAS = { orissa: 'odisha', 'andaman and nicobar islands': 'andaman and nicobar islands', 'dadra and nagar haveli': 'dadra and nagar haveli and daman and diu', 'daman and diu': 'dadra and nagar haveli and daman and diu', pondicherry: 'puducherry', uttaranchal: 'uttarakhand' };
+    let pinReq = 0;
+    $('#pin').addEventListener('input', async (e) => {
+      const v = e.target.value.replace(/\D/g, '').slice(0, 6); e.target.value = v;
+      const hint = $('#pinHint'); hint.className = 'hint'; hint.textContent = ''; pinStatus = 'unknown';
+      if (v.length !== 6 || !/^[1-9]/.test(v)) return;
+      const id = ++pinReq; hint.textContent = 'Checking PIN code…';
+      try {
+        const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 6000);
+        const r = await fetch('https://api.postalpincode.in/pincode/' + v, { signal: ctl.signal }); clearTimeout(to);
+        const j = await r.json(); if (id !== pinReq) return;
+        const rec = j && j[0];
+        if (rec && rec.Status === 'Success' && rec.PostOffice && rec.PostOffice.length) {
+          const po = rec.PostOffice[0]; pinStatus = 'ok';
+          const want = ALIAS[norm(po.State)] || norm(po.State);
+          const match = STATES.find((s) => norm(s) === want);
+          if (!$('#city').value) $('#city').value = po.District || po.Block || '';
+          if (match) $('#state').value = match;
+          hint.className = 'hint ok'; hint.textContent = '✓ ' + (po.District || '') + ', ' + po.State;
+          ['city', 'state', 'pin'].forEach((k) => check(k));
+        } else if (rec && rec.Status !== 'Success') {
+          pinStatus = 'notfound'; hint.textContent = ''; check('pin');
+        } else { hint.textContent = ''; }
+      } catch (err) { if (id === pinReq) hint.textContent = ''; }   // lookup unavailable: do not block the customer
+    });
+
+    /* ---- Submit ---- */
+    const form = $('#f'), btn = $('#submit'), fail = $('#fail');
+    const orderId = () => { const d = new Date(); const p = (n) => String(n).padStart(2, '0'); return 'UPC-' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(); };
+    const val = (id) => $('#' + id).value.trim();
+    const pick = (q) => { const r = $(`input[name="${q}"]:checked`); return r ? r.value : '—'; };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); fail.style.display = 'none';
+      if ($('input[name="botcheck"]').checked) return;               // spam trap
+      const bad = Object.keys(rules).filter((k) => check(k));
+      if (bad.length) { const f = $(`.field[data-f="${bad[0]}"]`); f.scrollIntoView({ behavior: 'smooth', block: 'center' }); const i = inputOf(bad[0]); if (i) setTimeout(() => i.focus({ preventScroll: true }), 350); return; }
+      if (!keySet) { fail.style.display = 'block'; fail.textContent = 'This page is not connected to an email yet (the site owner still needs to add the Web3Forms key). Please try again later.'; return; }
+
+      const id = orderId();
+      const addr = [val('addr1'), val('addr2'), val('landmark') && 'Landmark: ' + val('landmark'), val('city'), val('state'), 'PIN ' + val('pin'), 'India'].filter(Boolean).join(', ');
+      const data = {
+        access_key: WEB3FORMS_KEY,
+        subject: 'New UPcycled order request ' + id + ' — ' + order.name + ' — ' + inr(order.price + order.shipping),
+        from_name: 'UPcycled Shop',
+        email: val('email'),                       // customer's email (reply goes here)
+        order_id: id,
+        product: order.name + ' (' + order.family + ')',
+        product_price: inr(order.price),
+        shipping: inr(order.shipping),
+        total: inr(order.price + order.shipping),
+        customer_name: val('name'),
+        username: user && user.username ? user.username : '—',
+        primary_mobile: '+91 ' + digits(val('phone')),
+        secondary_mobile: '+91 ' + digits(val('phone2')),
+        delivery_address: addr,
+        pin_code: val('pin'),
+        city: val('city'),
+        state: val('state'),
+        order_note: val('note') || '—',
+        identity: pick('identity'),
+        age_group: pick('age_group'),
+        brand_preference: pick('brand_preference'),
+        is_gift: pick('is_gift'),
+        discovery: pick('discovery'),
+        confirmed_18_plus: 'yes', confirmed_accessory_terms: 'yes', agreed_data_use: 'yes',
+        submitted_at: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST'
+      };
+
+      btn.disabled = true; btn.firstChild.textContent = 'SENDING… ';
+      try {
+        const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 15000);
+        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: ctl.signal });
+        clearTimeout(to);
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || j.success === false) throw new Error(j.message || 'send failed');
+        write('upcycled_last_order', { id, product: order.name, total: order.price + order.shipping, at: Date.now() });
+        write('upcycled_order', null);                              // selection used up
+        $('#oid').textContent = id; $('#doneName').textContent = val('name').split(' ')[0] + '.';
+        $('#main').style.display = 'none'; $('#done').style.display = 'block'; scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        /* Backup: let the customer email the same details so the order is never lost */
+        const body = Object.entries(data).filter(([k]) => k !== 'access_key').map(([k, v]) => k + ': ' + v).join('\n');
+        fail.style.display = 'block';
+        fail.innerHTML = 'We couldn’t send your request just now. Please check your connection and try again, or <a href="mailto:' + OWNER_EMAIL + '?subject=' + encodeURIComponent(data.subject) + '&body=' + encodeURIComponent(body) + '">email your details to us instead</a>.';
+        btn.disabled = false; btn.firstChild.textContent = 'SEND MY ORDER REQUEST ';
+      }
+    });
+
+    /* Reveal on scroll */
+    const rv = $$('.rv');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: 0.08 });
+      rv.forEach((el) => io.observe(el));
+    } else { rv.forEach((el) => el.classList.add('in')); }
+  })();
+  </script>
+</body>
+</html>
