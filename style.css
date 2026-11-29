@@ -123,7 +123,7 @@ html:not(.js) .up { opacity: 1; }
 .lab b { display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--acc); color: var(--acc); font-weight: 500; border-radius: 50%; }
 .lab::after { content: ''; width: clamp(24px, 5vw, 80px); height: 1px; background: var(--line); }
 .lab--1 { right: calc(var(--gutter) + 40px); top: 26%; }
-.lab--2 { right: 28%; top: 20%; }
+.lab--2 { right: 9%; top: 17%; }
 .lab--3 { right: calc(var(--gutter) + 40px); top: 62%; }
 .lab--4 { right: 34%; bottom: 14%; }
 
