@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPCYCLED — Reclaimed hardware, re-engineered into objects</title>
+<meta name="description" content="Keychains and future wearables made from genuine reclaimed processors, PCBs and electronic components.">
+<meta name="theme-color" content="#080808">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Cpath d='M8 8v10a8 8 0 0 0 16 0V8' fill='none' stroke='%23A78BFA' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Mono:wght@400;500&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="top">
+
+<!-- Chalk filter: roughens edges + speckles the strokes. Used by .chalk -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="chalk" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="7" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="9" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 0 0 0 -.75" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="wordmark" href="#top" aria-label="Upcycled home">UP<span>CYCLED</span></a>
+  <nav id="menu" class="menu" aria-label="Primary">
+    <a href="#objects">Objects</a>
+    <a href="#process">Process</a>
+    <a href="#manifesto">Manifesto</a>
+    <a href="shop.html">Shop</a>
+    <a class="cta-nav" href="#objects">EXPLORE THE OBJECTS ↗</a>
+  </nav>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <img class="hero-bg" src="assets/images/hero-cpu.jpg" alt="" loading="eager"> <!-- ASSET: /assets/images/hero-cpu.jpg — faint backdrop + static fallback when WebGL is unavailable -->
+
+  <div class="stage" id="stage">
+    <!-- 3D canvas. Model slot: /assets/models/cpu-keychain.glb (falls back to a procedural CPU keychain) -->
+    <canvas id="gl" aria-label="Interactive 3D reclaimed processor keychain" role="img"></canvas>
+    <svg class="static-cpu" viewBox="0 0 200 260" aria-hidden="true"><circle cx="100" cy="38" r="30" fill="none" stroke="#bbb" stroke-width="5"/><rect x="40" y="86" width="120" height="120" fill="#15161a" stroke="#777" stroke-width="6"/><rect x="62" y="108" width="76" height="76" fill="#cfcfd4"/><rect x="72" y="118" width="56" height="56" fill="none" stroke="#777"/></svg>
+    <span class="tag t1">RECLAIMED HARDWARE</span>
+    <span class="tag t2 acc">OBJECT 001</span>
+    <span class="tag t3">MATERIAL: SILICON / METAL</span>
+    <span class="tag t4">SECOND LIFE, NEW FORM</span>
+    <span class="cross c1" aria-hidden="true"></span><span class="cross c2" aria-hidden="true"></span>
+  </div>
+
+  <p class="coords tag">28.6139° N<br>77.2090° E<br><span class="acc">● SCAN 001</span></p>
+
+  <div class="hero-copy">
+    <h2 class="hl">Hardware deserves<br>a <em>second life.</em></h2>
+    <p class="sub">Discarded technology, re-engineered into objects worth carrying.</p>
+    <div class="ctas">
+      <a class="btn" href="#objects">DISCOVER THE OBJECTS ↗</a>
+      <a class="btn ghost" href="#manifesto">THE IDEA BEHIND IT ↓</a>
+    </div>
+  </div>
+
+  <h1 class="word" aria-label="Recycled, but make it upcycled">
+    <span class="chalk" aria-hidden="true">
+      <span class="re">
+        <span class="up">UP</span>
+        <span class="l" style="--r:-3deg;--y:.02em">R</span><span class="l" style="--r:2deg;--y:-.03em">E</span>
+        <svg class="strike" viewBox="0 0 200 100" preserveAspectRatio="none"><path pathLength="1" d="M-4 78 C40 60 120 30 206 14"/><path pathLength="1" d="M-6 92 C50 70 130 46 204 34"/></svg>
+      </span><span class="l" style="--r:1.5deg;--y:.04em">C</span><span class="l" style="--r:-2deg;--y:-.02em">Y</span><span class="l" style="--r:3deg;--y:.03em">C</span><span class="l" style="--r:-1deg;--y:-.04em">L</span><span class="l" style="--r:2.5deg;--y:.02em">E</span><span class="l" style="--r:-3deg;--y:-.01em">D</span>
+    </span>
+  </h1>
+
+  <div class="scroll tag" aria-hidden="true"><i></i>SCROLL</div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="manifesto" id="manifesto">
+  <div class="wrap">
+    <p class="tag acc rv">( 01 ) MANIFESTO</p>
+    <h2 class="big rv">Technology doesn’t belong <span class="hand">in the landfill.</span></h2>
+    <p class="lead rv">Every processor has a <b>history</b>. Every circuit board has a <b>purpose</b>. We take forgotten pieces of technology and transform them into something you can carry, collect and connect with.</p>
+  </div>
+  <figure class="plate ph rv">
+    <img data-speed="-.12" src="assets/images/manifesto-hardware.jpg" alt="Pile of discarded PC processors and circuit boards awaiting recovery" loading="lazy"> <!-- ASSET: /assets/images/manifesto-hardware.jpg -->
+    <figcaption class="tag">FROM DISCARDED COMPONENTS<br><span class="acc">TO DESIGNED OBJECTS.</span></figcaption>
+  </figure>
+</section>
+
+<!-- ============ OBJECTS ============ -->
+<section class="objects" id="objects">
+  <div class="wrap head">
+    <p class="tag acc rv">( 02 ) THE OBJECTS</p>
+    <h2 class="mid rv">Three first<br>concepts.</h2>
+  </div>
+  <div class="grid">
+    <a class="obj o1 rv" href="shop.html?object=cpu-relic">
+      <div class="ph"><img src="assets/images/cpu-relic.jpg" alt="Recovered processor mounted as a keychain" loading="lazy"><b class="ghostnum">01</b></div> <!-- ASSET: /assets/images/cpu-relic.jpg -->
+      <div class="meta"><span class="tag acc">01</span><h3>CPU RELIC</h3><p>A genuine recovered processor transformed into a premium keychain.</p><span class="tag">SILICON · NICKEL · STEEL RING</span><span class="more">EXPLORE OBJECT ↗</span></div>
+    </a>
+    <a class="obj o2 rv" href="shop.html?object=circuit-fragment">
+      <div class="ph"><img src="assets/images/circuit-fragment.jpg" alt="Cut fragment of a green circuit board as an industrial accessory" loading="lazy"><b class="ghostnum">02</b></div> <!-- ASSET: /assets/images/circuit-fragment.jpg -->
+      <div class="meta"><span class="tag acc">02</span><h3>CIRCUIT FRAGMENT</h3><p>An upcycled fragment of a computer PCB transformed into an industrial accessory.</p><span class="tag">FR-4 · COPPER · SEALED EDGE</span><span class="more">EXPLORE OBJECT ↗</span></div>
+    </a>
+    <a class="obj o3 rv" href="shop.html?object=silicon-series">
+      <div class="ph"><img src="assets/images/silicon-series.jpg" alt="Experimental wearable made from reclaimed computer components" loading="lazy"><b class="ghostnum">03</b></div> <!-- ASSET: /assets/images/silicon-series.jpg -->
+      <div class="meta"><span class="tag acc">03</span><h3>SILICON SERIES</h3><p>A future experimental wearable collection made with reclaimed computer components.</p><span class="tag">IN DEVELOPMENT · 2026</span><span class="more">EXPLORE OBJECT ↗</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process" id="process">
+  <div class="wrap">
+    <p class="tag acc rv">( 03 ) THE PROCESS</p>
+    <h2 class="mid rv">FROM SCRAP<br>TO <span class="hand">something.</span></h2>
+  </div>
+  <ol class="steps wrap rv" id="steps">
+    <li><i class="dot"></i><span class="tag acc">01</span><h3>RECOVER</h3><p>Finding discarded processors, PCBs and electronic components.</p></li>
+    <li><i class="dot"></i><span class="tag acc">02</span><h3>REIMAGINE</h3><p>Selecting components and developing their new physical form.</p></li>
+    <li><i class="dot"></i><span class="tag acc">03</span><h3>RE-ENGINEER</h3><p>Creating secure, finished and wearable objects.</p></li>
+    <li><i class="dot"></i><span class="tag acc">04</span><h3>REINTRODUCE</h3><p>Giving old technology a new life as everyday accessories.</p></li>
+  </ol>
+</section>
+
+<!-- ============ FINAL STATEMENT ============ -->
+<section class="final">
+  <div class="wrap">
+    <h2 class="huge rv">OLD HARDWARE.<br>NEW <span class="chalk hand2">IDENTITY.</span></h2>
+    <p class="lead rv">Not manufactured to be ordinary. Designed to make forgotten technology matter again.</p>
+    <a class="btn rv" href="shop.html">EXPLORE THE FIRST OBJECTS ↗</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div><a class="wordmark" href="#top">UP<span>CYCLED</span></a><p>Reclaimed computer hardware, re-engineered into objects worth carrying.</p></div>
+    <nav aria-label="Footer"><a href="#top">Home</a><a href="#objects">Objects</a><a href="#process">Process</a><a href="shop.html">Shop</a></nav>
+    <div class="contact"><a href="https://instagram.com/" rel="noopener">Instagram ↗</a><a href="mailto:hello@upcycled.example">hello@upcycled.example</a></div>
+  </div>
+  <p class="wrap copy tag">© 2026 UPCYCLED. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
