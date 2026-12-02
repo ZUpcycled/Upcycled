@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ZUPCYCLED — The story of a processor</title>
+  <meta name="description" content="Follow a discarded processor on its way from landfill to keychain. Zupcycled turns reclaimed computer hardware into objects worth carrying.">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Crect x='8' y='8' width='16' height='16' fill='none' stroke='%23F1F0EB' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23A78BFA'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Three.js from CDN (loaded by script.js). If it fails, a static chip drawing is shown instead. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+
+  <!-- Chalk filter: rough edges + dusty texture for the handwritten lettering -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="chalk" x="-5%" y="-12%" width="110%" height="124%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="warp"/>
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="9" result="grain"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.85" result="dust"/>
+        <feComposite in="rough" in2="dust" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#c6">Skip to “Get yours”</a>
+
+  <header class="site-header">
+    <a class="brand" href="#c0" aria-label="Zupcycled — start of story"><span><span class="bz">Z</span>UPCYCLED</span><i aria-hidden="true"></i></a>
+    <a class="nav-shop" href="shop.html">SHOP ↗</a>
+  </header>
+
+  <!-- Chapter dots: show and control progress through the story -->
+  <nav class="dots" aria-label="Story chapters">
+    <ol>
+      <li><a href="#c0" aria-label="Chapter 1: Hero"><i></i></a></li>
+      <li><a href="#c1" aria-label="Chapter 2: History"><i></i></a></li>
+      <li><a href="#c2" aria-label="Chapter 3: Thrown away"><i></i></a></li>
+      <li><a href="#c3" aria-label="Chapter 4: Recovered"><i></i></a></li>
+      <li><a href="#c4" aria-label="Chapter 5: Rebuilt"><i></i></a></li>
+      <li><a href="#c5" aria-label="Chapter 6: Carried"><i></i></a></li>
+      <li><a href="#c6" aria-label="Chapter 7: Get yours"><i></i></a></li>
+    </ol>
+  </nav>
+
+  <!-- THE 3D KEYCHAIN. One fixed canvas that follows you down the page.
+       ASSET: script.js tries assets/models/cpu-keychain.glb first; a procedural model is used if it is missing. -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <!-- Static fallback (no WebGL / Three.js failed to load) -->
+  <div class="fallback" aria-hidden="true">
+    <svg viewBox="0 0 240 320" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="120" cy="52" r="40" stroke="#858585"/>
+      <rect x="96" y="82" width="48" height="34" rx="14" stroke="#F1F0EB"/>
+      <rect x="30" y="100" width="180" height="180" rx="16" stroke="#F1F0EB"/>
+      <rect x="46" y="116" width="148" height="148" rx="6" stroke="#858585"/>
+      <rect x="76" y="146" width="88" height="88" rx="6" stroke="#F1F0EB" fill="rgba(241,240,235,.06)"/>
+      <path d="M52 124 L68 124 L52 140 Z" fill="#A78BFA" stroke="none"/>
+      <g stroke="#858585"><path d="M86 168h44M86 182h28"/></g>
+    </svg>
+  </div>
+
+  <main>
+
+    <!-- ========== CHAPTER 0 — HERO ========== -->
+    <section class="chap" id="c0" data-side="left" data-m="bottom" aria-labelledby="hero-title">
+      <div class="copy">
+        <p class="tag tag--obj t" data-from="top"><b class="is-accent">OBJECT 001</b><span>— CPU RELIC</span></p>
+
+        <div class="hero-word t" data-from="zoom" style="--d:.1s">
+          <h1 id="hero-title" aria-label="Zupcycled — recycled, but make it upcycled">
+            <!-- Z + UP + CYCLED: the Z is the brand mark, "RE" is cut out and "UP" is written over it -->
+            <span class="chalk" aria-hidden="true">
+              <span class="l z">Z</span><span class="struck">
+                <span class="up">UP</span>
+                <span class="l">R</span><span class="l">E</span>
+                <svg class="strike" viewBox="0 0 150 110" preserveAspectRatio="none" focusable="false">
+                  <path pathLength="1" d="M6 78 C 38 52, 74 70, 108 38 S 138 22, 146 18"/>
+                  <path pathLength="1" d="M10 28 C 48 48, 82 24, 142 84"/>
+                </svg>
+              </span><span class="l">C</span><span class="l">Y</span><span class="l">C</span><span class="l">L</span><span class="l">E</span><span class="l">D</span>
+            </span>
+          </h1>
+        </div>
+
+        <h2 class="h h--sm t" data-from="left" style="--d:.25s">Hardware deserves a second life.</h2>
+        <p class="lead t" data-from="bottom" style="--d:.35s">Discarded technology, re-engineered into objects worth carrying.</p>
+      </div>
+
+      <!-- Hand-drawn scroll arrow: bobs gently, fades out as you start scrolling (script.js) -->
+      <div class="arrow-wrap">
+        <a class="scroll-arrow" href="#c1" aria-label="Scroll down to follow the story">
+          <svg viewBox="0 0 60 110" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path pathLength="1" d="M31 6 C 25 30, 36 50, 29 72 C 28 80, 30 88, 30 98"/>
+            <path pathLength="1" d="M10 76 C 17 84, 24 92, 30 102 C 38 92, 46 84, 53 74"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========== CHAPTER 1 — HISTORY ========== -->
+    <section class="chap" id="c1" data-side="right" data-m="top" aria-labelledby="t1">
+      <div class="copy">
+        <p class="tag t" data-from="top">THE BRAIN OF A MACHINE</p>
+        <h2 class="h t" id="t1" data-from="right" style="--d:.1s">Every processor has a <span class="hand">history.</span></h2>
+        <p class="lead t" data-from="bottom" style="--d:.25s">It once ran late-night projects, games and spreadsheets — the quiet brain of a computer somebody depended on.</p>
+      </div>
+    </section>
+
+    <!-- ========== CHAPTER 2 — THROWN AWAY ========== -->
+    <section class="chap" id="c2" data-side="center" data-m="bottom" aria-labelledby="t2">
+      <div class="copy">
+        <p class="tag t" data-from="left">END OF LIFE</p>
+        <h2 class="h t" id="t2" data-from="zoom" style="--d:.1s">Then it was <span class="hand hand--grey">thrown away.</span></h2>
+        <p class="lead t" data-from="tilt" style="--d:.25s">Upgraded. Replaced. Dropped in a drawer, then a bin. Technology doesn’t belong in the landfill.</p>
+      </div>
+    </section>
+
+    <!-- ========== CHAPTER 3 — RECOVER ========== -->
+    <section class="chap" id="c3" data-side="left" data-m="top" aria-labelledby="t3">
+      <div class="copy">
+        <p class="tag t" data-from="right"><b class="is-accent">01</b> — RECOVER</p>
+        <h2 class="h t" id="t3" data-from="left" style="--d:.1s">So we <span class="hand">bring it back.</span></h2>
+        <p class="lead t" data-from="bottom" style="--d:.25s">Discarded processors, circuit boards and electronic components — found and rescued before they are lost for good.</p>
+      </div>
+    </section>
+
+    <!-- ========== CHAPTER 4 — REBUILD (exploded view) ========== -->
+    <section class="chap" id="c4" data-side="left" data-m="bottom" aria-labelledby="t4">
+      <div class="copy">
+        <p class="tag t" data-from="top"><b class="is-accent">02</b> — REBUILD</p>
+        <h2 class="h t" id="t4" data-from="left" style="--d:.1s">Taken apart. <span class="hand">Rebuilt.</span></h2>
+        <p class="lead t" data-from="bottom" style="--d:.25s">Frame, substrate, heat spreader, ring — every part chosen to give the old chip a new physical form.</p>
+      </div>
+    </section>
+
+    <!-- ========== CHAPTER 5 — CARRY ========== -->
+    <section class="chap" id="c5" data-side="right" data-m="top" aria-labelledby="t5">
+      <div class="copy">
+        <p class="tag t" data-from="bottom"><b class="is-accent">03</b> — REINTRODUCE</p>
+        <h2 class="h t" id="t5" data-from="right" style="--d:.1s">Reborn as something you <span class="hand">carry.</span></h2>
+        <p class="lead t" data-from="tilt" style="--d:.25s">A premium keychain with a genuine reclaimed processor at its heart.</p>
+      </div>
+    </section>
+
+    <!-- ========== CHAPTER 6 — GET YOURS ========== -->
+    <section class="chap chap--final" id="c6" data-side="center" data-m="bottom" aria-labelledby="t6">
+      <div class="copy">
+        <h2 class="finale t" id="t6" data-from="zoom">OLD HARDWARE.<br>NEW <span class="chalk chalk--word">IDENTITY.</span></h2>
+        <p class="lead t" data-from="left" style="--d:.15s">Not manufactured to be ordinary. Designed to make forgotten technology matter again.</p>
+
+        <div class="cta-wrap t" data-from="bottom" style="--d:.3s">
+          <svg class="cta-ring" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path pathLength="1" d="M52 70 C 48 20, 330 6, 372 52 C 404 94, 250 138, 120 126 C 40 116, 14 74, 70 36"/>
+          </svg>
+          <a class="cta" href="shop.html">
+            <span class="cta-t">GET <span class="hand">yours</span></span>
+            <span class="cta-a" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p class="note t" data-from="bottom" style="--d:.5s">OBJECT 001 — CPU RELIC · MADE FROM REAL RECLAIMED PROCESSORS</p>
+      </div>
+
+      <footer class="foot">
+        <span>© <span id="year">2026</span> ZUPCYCLED</span>
+        <span class="foot-links"><a href="shop.html">Shop</a><a href="#c0">Back to start ↑</a><a href="mailto:hello@zupcycled.example">hello@zupcycled.example</a><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram ↗</a><button class="foot-btn" type="button" id="open-policies" aria-haspopup="dialog">Policies</button></span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- POLICIES: opens from the footer. Draft wording — replace with your final policies before launch. -->
+  <dialog class="policies" id="policies" aria-labelledby="pol-title">
+    <button class="pol-close" type="button" id="close-policies" aria-label="Close policies">✕</button>
+    <p class="tag">ZUPCYCLED · DRAFT — REVIEW BEFORE LAUNCH</p>
+    <h2 id="pol-title">Policies</h2>
+
+    <h3>Privacy</h3>
+    <p>We only collect what you give us, such as your name, email and delivery address when you place an order. We do not sell your personal data. Questions: <a href="mailto:hello@zupcycled.example">hello@zupcycled.example</a>.</p>
+
+    <h3>Shipping</h3>
+    <p>Orders ship within India. Dispatch and delivery times will be shown when you order.</p>
+
+    <h3>Returns &amp; refunds</h3>
+    <p>Every object is made from reclaimed hardware, so small marks from its first life are part of the design. Return and refund terms will be confirmed before launch.</p>
+
+    <h3>Terms &amp; disclaimer</h3>
+    <p>Zupcycled is an independent brand. It is not affiliated with, endorsed by or sponsored by Intel or AMD. Intel, Intel Core, AMD and Ryzen are trademarks of their respective owners and are used only to describe the reclaimed hardware used.</p>
+  </dialog>
+
+</body>
+</html>
