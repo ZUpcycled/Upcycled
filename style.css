@@ -118,7 +118,7 @@ html:not(.js) .scroll-arrow path { stroke-dashoffset: 0; }
 /* UP: big and purple. Tune size with font-size, height above RE with bottom, sideways with left */
 .up { position: absolute; left: -.1em; bottom: 96%; font-size: 1.2em; line-height: 1; color: var(--acc); transform: rotate(-7deg); transform-origin: left bottom; }
 .strike { position: absolute; left: -.1em; top: -.04em; width: 1.5em; height: 1.1em; overflow: visible; pointer-events: none; }
-.strike path { fill: none; stroke: var(--fg); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.strike path { fill: none; stroke: #FFD60A; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .up { opacity: 0; }
 .hero-word.in .strike path { animation: draw .7s var(--ease) .7s forwards; }
 .hero-word.in .strike path + path { animation-delay: 1s; }
