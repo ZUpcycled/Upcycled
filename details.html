@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Your details — UPcycled</title>
-  <meta name="description" content="Tell us where to send your UPcycled keychain. Delivery to Indian PIN codes only.">
+  <title>Your details — Zupcycled</title>
+  <meta name="description" content="Tell us where to send your Zupcycled keychain. Delivery to Indian PIN codes only.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#080808">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Crect x='8' y='8' width='16' height='16' fill='none' stroke='%23F1F0EB' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23A78BFA'/%3E%3C/svg%3E">
@@ -14,7 +14,7 @@
 
   <style>
   /* =========================================================
-     UPcycled — details page (self-contained: no other files needed)
+     Zupcycled — details page (self-contained: no other files needed)
      ========================================================= */
   :root {
     --bg: #080808; --fg: #F1F0EB; --mut: #858585; --acc: #A78BFA;
@@ -191,7 +191,7 @@
 
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="UPcycled — home">UPCYCLED<i aria-hidden="true"></i></a>
+      <a class="brand" href="index.html" aria-label="Zupcycled — home">Zupcycled<i aria-hidden="true"></i></a>
       <a class="back" href="shop.html">← CHANGE PRODUCT</a>
     </div>
   </header>
@@ -320,7 +320,7 @@
               <div class="chips" role="radiogroup" aria-labelledby="q4" data-q="is_gift"></div>
             </div>
             <div class="q">
-              <span class="lab" id="q5">How did you find UPcycled?</span>
+              <span class="lab" id="q5">How did you find Zupcycled?</span>
               <div class="chips" role="radiogroup" aria-labelledby="q5" data-q="discovery"></div>
             </div>
           </fieldset>
@@ -336,7 +336,7 @@
               <span class="err" role="alert"></span>
             </div>
             <div class="field" data-f="c_data">
-              <label class="check"><input type="checkbox" id="c_data" name="confirm_data_use"><span>I agree that UPcycled may use these details to process and deliver my order, and to contact me about it.</span></label>
+              <label class="check"><input type="checkbox" id="c_data" name="confirm_data_use"><span>I agree that Zupcycled may use these details to process and deliver my order, and to contact me about it.</span></label>
               <span class="err" role="alert"></span>
             </div>
             <div>
@@ -373,7 +373,7 @@
 
     /* ================= SETTINGS YOU MUST / MAY EDIT ================= */
     const WEB3FORMS_KEY = 'c6c37b64-07c1-4ee5-bbe6-9ddd7cf58f7a';  // free key from web3forms.com (sent to your email). Orders are emailed to the address you register there.
-    const OWNER_EMAIL   = 'upcycled.hardware@gmail.com';          // only used for the "email us instead" backup link if sending fails
+    const OWNER_EMAIL   = 'Zupcycled.hardware@gmail.com';          // only used for the "email us instead" backup link if sending fails
     const REQUIRE_LOGIN = false;                             // set to true once login.html exists (step 3)
     const LOGIN_PAGE    = 'login.html';
     /* ================================================================= */
@@ -423,8 +423,8 @@
     });
 
     /* ---- Guards: need a chosen product (and, later, a signed-in user) ---- */
-    const order = read('upcycled_order');
-    const user = read('upcycled_user');
+    const order = read('Zupcycled_order');
+    const user = read('Zupcycled_user');
     if (REQUIRE_LOGIN && !user) { location.replace(LOGIN_PAGE + '?next=details.html'); return; }
     if (!order || !order.id) { $('#main').style.display = 'none'; $('#empty').style.display = 'block'; return; }
 
@@ -519,8 +519,8 @@
       const addr = [val('addr1'), val('addr2'), val('landmark') && 'Landmark: ' + val('landmark'), val('city'), val('state'), 'PIN ' + val('pin'), 'India'].filter(Boolean).join(', ');
       const data = {
         access_key: WEB3FORMS_KEY,
-        subject: 'New UPcycled order request ' + id + ' — ' + order.name + ' — ' + inr(order.price + order.shipping),
-        from_name: 'UPcycled Shop',
+        subject: 'New Zupcycled order request ' + id + ' — ' + order.name + ' — ' + inr(order.price + order.shipping),
+        from_name: 'Zupcycled Shop',
         email: val('email'),                       // customer's email (reply goes here)
         order_id: id,
         product: order.name + ' (' + order.family + ')',
@@ -552,8 +552,8 @@
         clearTimeout(to);
         const j = await r.json().catch(() => ({}));
         if (!r.ok || j.success === false) throw new Error(j.message || 'send failed');
-        write('upcycled_last_order', { id, product: order.name, total: order.price + order.shipping, at: Date.now() });
-        write('upcycled_order', null);                              // selection used up
+        write('Zupcycled_last_order', { id, product: order.name, total: order.price + order.shipping, at: Date.now() });
+        write('Zupcycled_order', null);                              // selection used up
         $('#oid').textContent = id; $('#doneName').textContent = val('name').split(' ')[0] + '.';
         $('#main').style.display = 'none'; $('#done').style.display = 'block'; scrollTo({ top: 0, behavior: 'smooth' });
       } catch (err) {
