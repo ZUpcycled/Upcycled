@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sign in — Zupcycled</title>
+  <meta name="description" content="Sign in with Google to place your Zupcycled order.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Crect x='8' y='8' width='16' height='16' fill='none' stroke='%23F1F0EB' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23A78BFA'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+  /* =========================================================
+     Zupcycled — sign-in page (self-contained). Google sign-in via Firebase.
+     Settings live in firebase-config.js
+     ========================================================= */
+  :root {
+    --bg: #080808; --fg: #F1F0EB; --mut: #858585; --acc: #A78BFA;
+    --line: rgba(241, 240, 235, .16);
+    --gutter: clamp(20px, 5vw, 80px);
+    --ff-head: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --ff-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    --ff-hand: 'Permanent Marker', 'Caveat', 'Comic Sans MS', cursive;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 90px; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--ff-head); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  ul, ol { list-style: none; margin: 0; padding: 0; }
+  h1, h2, h3, p, dl, dd, fieldset { margin: 0; }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  ::selection { background: var(--acc); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; }
+  .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  body::after { content: ''; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .wrap { padding-inline: var(--gutter); max-width: 1400px; margin-inline: auto; }
+  .is-accent { color: var(--acc); }
+  .mono, .eyebrow, .lab, .btn, .chip span, .back, .hint, .err, .sum-row, .tag, .legend { font-family: var(--ff-mono); letter-spacing: .08em; text-transform: uppercase; }
+
+  /* Header */
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(8,8,8,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-weight: 600; font-size: 15px; letter-spacing: .22em; display: inline-flex; align-items: center; gap: 3px; min-height: 44px; position: relative; transition: color .25s; }
+  .brand .bz { color: var(--acc); }
+  .brand::after { content: ''; position: absolute; left: 0; right: 0; bottom: 7px; height: 1px; background: var(--acc); transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease); }
+  .brand:hover, .brand:focus-visible { color: var(--acc); }
+  .brand:hover::after, .brand:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+  .brand i { width: 6px; height: 6px; border-radius: 50%; background: var(--acc); margin-left: 4px; }
+  .back { font-size: 12px; color: var(--fg); padding: 12px 18px; min-height: 44px; display: inline-flex; align-items: center; border: 1px solid var(--acc); background: rgba(167,139,250,.1); transition: background .25s, color .25s; }
+  .back:hover, .back:focus-visible { background: var(--acc); color: var(--bg); }
+  @media (max-width: 480px) { .back { padding: 11px 12px; font-size: 11px; } }
+  /* footer links + policies dialog (same as the other pages) */
+  .pfoot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 18px; padding-bottom: 28px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 4px 22px; font-family: var(--ff-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+  .foot-links a, .foot-btn { display: inline-block; padding: 8px 0; transition: color .25s; }
+  .foot-btn { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  .foot-links a:hover, .foot-btn:hover { color: var(--acc); }
+  .policies { width: min(38rem, calc(100% - 32px)); max-height: 86vh; max-height: 86svh; overflow-y: auto; margin: auto; padding: clamp(24px, 4vw, 40px); background: #0e0e0e; color: var(--fg); border: 1px solid var(--line); border-top: 2px solid var(--acc); overscroll-behavior: contain; }
+  .policies::backdrop { background: rgba(0,0,0,.78); }
+  .policies h2 { font-weight: 500; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.03em; line-height: 1; margin-bottom: 20px; }
+  .policies h3 { font: 500 .8rem var(--ff-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--acc); margin: 24px 0 6px; }
+  .policies p { color: var(--mut); font-size: .95rem; line-height: 1.55; }
+  .policies p a { color: var(--fg); border-bottom: 1px solid var(--acc); }
+  .policies .pol-tag { font: 400 12px var(--ff-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); margin-bottom: 12px; padding-right: 48px; }
+  .pol-close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; background: none; border: 1px solid var(--line); color: var(--fg); font-size: 16px; cursor: pointer; transition: border-color .25s, color .25s; }
+  .pol-close:hover { border-color: var(--acc); color: var(--acc); }
+  html.modal-open { overflow: hidden; }
+  h1 { font-weight: 500; font-size: clamp(2.6rem, 7vw, 6.6rem); line-height: .94; letter-spacing: -.045em; }
+  .chalk { display: inline-block; font-family: var(--ff-hand); font-weight: 400; letter-spacing: 0; color: var(--acc); filter: url(#chalk); transform: rotate(-1.5deg); font-size: .95em; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 0 32px; font-size: 13px; border: 1px solid var(--acc); background: var(--acc); color: var(--bg); transition: background .3s var(--ease), border-color .3s, transform .3s var(--ease); }
+  main { min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); display: flex; align-items: center; padding-block: 48px; }
+  .panel { max-width: 40rem; }
+  .eyebrow { font-size: 12px; color: var(--mut); margin-bottom: 18px; }
+  .panel h1 { font-size: clamp(2.4rem, 6.4vw, 5.2rem); margin-bottom: 20px; }
+  .lead { color: var(--mut); max-width: 30rem; margin-bottom: 30px; }
+  .gbtn { display: inline-flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 28px; font-size: 13px; border: 1px solid var(--fg); background: var(--fg); color: #080808; transition: background .3s var(--ease), border-color .3s, color .3s; }
+  .gbtn:hover:not(:disabled) { background: var(--acc); border-color: var(--acc); }
+  .gbtn:disabled { opacity: .5; cursor: not-allowed; }
+  .gbtn svg { width: 20px; height: 20px; flex: none; }
+  .status { margin-top: 18px; font-family: var(--ff-mono); font-size: 12px; letter-spacing: .06em; color: var(--mut); min-height: 1.6em; }
+  .status.err { color: #ff8a80; text-transform: none; }
+  .status a, .small a { color: var(--fg); border-bottom: 1px solid var(--acc); }
+  .small { margin-top: 26px; font-size: 13px; color: var(--mut); max-width: 30rem; }
+  .setup { margin-top: 22px; padding: 14px 16px; border: 1px dashed var(--acc); font-size: 13px; color: var(--mut); max-width: 32rem; }
+  .setup b { color: var(--acc); }
+  .setup code { font-family: var(--ff-mono); color: var(--fg); }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="chalk" x="-5%" y="-12%" width="110%" height="124%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="warp"/>
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="9" result="grain"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.85" result="dust"/>
+        <feComposite in="rough" in2="dust" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Zupcycled — home"><span><span class="bz">Z</span>UPCYCLED</span><i aria-hidden="true"></i></a>
+      <a class="back" href="shop.html">← BACK TO SHOP</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <p class="eyebrow">/ STEP 02 — SIGN IN</p>
+      <h1>ONE QUICK <span class="chalk">SIGN-IN.</span></h1>
+      <p class="lead">We ask you to sign in with Google so we know every order comes from a real person. We only receive your name and email.</p>
+
+      <button class="gbtn" id="gbtn" type="button" disabled>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.2 5.5-4.7 7.2l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.6z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg>
+        <span id="gtxt">CONTINUE WITH GOOGLE</span>
+      </button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p class="setup" id="setup" hidden><b>Setup needed (only you see this):</b> paste your Firebase settings into <code>firebase-config.js</code> so sign-in can work. Until then, orders cannot be placed.</p>
+      <p class="small">By continuing you agree that Zupcycled may use your name and email to process your order. See <a href="#" id="open-policies-link">Policies</a>.</p>
+    </section>
+  </main>
+
+  <footer class="wrap pfoot">
+    <div class="foot-links"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="mailto:hello@zupcycled.example">hello@zupcycled.example</a><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram ↗</a><button class="foot-btn" type="button" id="open-policies" aria-haspopup="dialog">Policies</button></div>
+  </footer>
+
+  <!-- POLICIES: draft wording — replace with your final policies before launch. -->
+  <dialog class="policies" id="policies" aria-labelledby="pol-title">
+    <button class="pol-close" type="button" id="close-policies" aria-label="Close policies">✕</button>
+    <p class="pol-tag">ZUPCYCLED · DRAFT — REVIEW BEFORE LAUNCH</p>
+    <h2 id="pol-title">Policies</h2>
+    <h3>Privacy</h3>
+    <p>We only collect what you give us, such as your name, email and delivery address when you place an order. We do not sell your personal data. Questions: <a href="mailto:hello@zupcycled.example">hello@zupcycled.example</a>.</p>
+    <h3>Shipping</h3>
+    <p>Orders ship within India. Dispatch and delivery times will be shown when you order.</p>
+    <h3>Returns &amp; refunds</h3>
+    <p>Every object is made from reclaimed hardware, so small marks from its first life are part of the design. Return and refund terms will be confirmed before launch.</p>
+    <h3>Terms &amp; disclaimer</h3>
+    <p>Zupcycled is an independent brand. It is not affiliated with, endorsed by or sponsored by Intel or AMD. Intel, Intel Core, AMD and Ryzen are trademarks of their respective owners and are used only to describe the reclaimed hardware used.</p>
+  </dialog>
+  <script>
+  (function () {
+    var pol = document.getElementById('policies'), op = document.getElementById('open-policies'), cl = document.getElementById('close-policies'), root = document.documentElement;
+    if (!pol || !op) return;
+    op.addEventListener('click', function () { if (pol.showModal) pol.showModal(); else pol.setAttribute('open', ''); root.classList.add('modal-open'); });
+    cl.addEventListener('click', function () { if (pol.close) pol.close(); else pol.removeAttribute('open'); });
+    pol.addEventListener('close', function () { root.classList.remove('modal-open'); op.focus(); });
+    pol.addEventListener('click', function (e) { if (e.target === pol) pol.close(); });
+  })();
+  </script>
+
+  <script type="module">
+  /* ---------- Sign in with Google (Firebase Authentication) ---------- */
+  const $ = (s) => document.querySelector(s);
+  const btn = $('#gbtn'), status = $('#status'), setup = $('#setup'), gtxt = $('#gtxt');
+  const say = (t, err) => { status.textContent = t; status.className = 'status' + (err ? ' err' : ''); };
+
+  const params = new URLSearchParams(location.search);
+  const OK_NEXT = ['details.html', 'shop.html', 'index.html'];             // only our own pages are allowed as a destination
+  const next = OK_NEXT.includes(params.get('next')) ? params.get('next') : 'details.html';
+  const switching = params.has('switch') || params.has('signout');
+
+  const store = (u) => {
+    try { localStorage.setItem('upcycled_user', JSON.stringify({ uid: u.uid, username: u.displayName || u.email.split('@')[0], email: u.email, verified: !!u.emailVerified, at: Date.now() })); } catch (e) { /* storage blocked */ }
+  };
+  const forget = () => { try { localStorage.removeItem('upcycled_user'); } catch (e) { /* ignore */ } };
+
+  (async () => {
+    let cfg;
+    try { ({ firebaseConfig: cfg } = await import('./firebase-config.js')); } catch (e) { cfg = null; }
+    if (!cfg || !cfg.apiKey || /^PASTE_/.test(cfg.apiKey)) { setup.hidden = false; say('Sign-in is not switched on yet. Please try again soon.', true); return; }
+
+    let A, auth;
+    try {
+      const V = '10.14.1';
+      const app = await import('https://www.gstatic.com/firebasejs/' + V + '/firebase-app.js');
+      A = await import('https://www.gstatic.com/firebasejs/' + V + '/firebase-auth.js');
+      auth = A.getAuth(app.initializeApp(cfg));
+    } catch (e) { say('Could not load the sign-in service. Check your connection and refresh.', true); return; }
+
+    if (switching) { try { await A.signOut(auth); } catch (e) { /* ignore */ } forget(); }
+
+    const done = (u) => {
+      if (!u.email || !u.emailVerified) { A.signOut(auth); forget(); say('Your Google email is not verified, so we cannot use it. Please use another account.', true); return; }
+      store(u);
+      say('Signed in as ' + u.email + ' — continuing…');
+      gtxt.textContent = 'CONTINUING…';
+      setTimeout(() => location.replace(next), 700);
+    };
+
+    btn.disabled = false;
+    A.onAuthStateChanged(auth, (u) => { if (u && !switching) done(u); });
+
+    btn.addEventListener('click', async () => {
+      btn.disabled = true; say('Opening Google…');
+      const provider = new A.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      try {
+        const r = await A.signInWithPopup(auth, provider);
+        done(r.user);
+      } catch (e) {
+        btn.disabled = false;
+        const m = {
+          'auth/popup-closed-by-user': 'The Google window was closed. Please try again.',
+          'auth/cancelled-popup-request': 'Please try again.',
+          'auth/popup-blocked': 'Your browser blocked the Google window. Allow pop-ups for this site and try again.',
+          'auth/network-request-failed': 'Network problem. Check your connection and try again.',
+          'auth/unauthorized-domain': 'This website address is not approved in Firebase yet (owner: add zupcycled.github.io under Authentication → Settings → Authorized domains).'
+        };
+        say(m[e.code] || ('Sign-in failed (' + (e.code || 'unknown') + '). Please try again.'), true);
+      }
+    });
+  })();
+
+  /* The small "Policies" link in the text opens the same pop-up as the footer button */
+  $('#open-policies-link').addEventListener('click', (e) => { e.preventDefault(); $('#open-policies').click(); });
+  </script>
+</body>
+</html>
