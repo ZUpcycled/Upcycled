@@ -424,7 +424,7 @@
     /* ================= SETTINGS YOU MUST / MAY EDIT ================= */
     const WEB3FORMS_KEY = 'c6c37b64-07c1-4ee5-bbe6-9ddd7cf58f7a';  // free key from web3forms.com (sent to your email). Orders are emailed to the address you register there.
     const OWNER_EMAIL   = 'Zupcycled.hardware@gmail.com';          // only used for the "email us instead" backup link if sending fails
-    const REQUIRE_LOGIN = false;                             // set to true once login.html exists (step 3)
+    const REQUIRE_LOGIN = true;                              // orders need a Google sign-in (login.html)
     const LOGIN_PAGE    = 'login.html';
     /* ================================================================= */
 
@@ -489,7 +489,7 @@
     if (user && user.email) {
       const em = $('#email'); em.value = user.email; em.readOnly = true;
       const who = $('#who'); who.hidden = false;
-      who.innerHTML = 'Signed in as <b>' + (user.username ? '@' + String(user.username).replace(/[<>&]/g, '') : '') + '</b> · ' + String(user.email).replace(/[<>&]/g, '');
+      who.innerHTML = 'Signed in as <b>' + String(user.username || '').replace(/[<>&]/g, '') + '</b> · ' + String(user.email).replace(/[<>&]/g, '') + ' · <a href="login.html?switch=1&next=details.html" style="border-bottom:1px solid var(--acc)">Switch account</a>';
     }
 
     /* ---- Validation ---- */
@@ -579,6 +579,10 @@
         total: inr(order.price + order.shipping),
         customer_name: val('name'),
         username: user && user.username ? user.username : '—',
+        signed_in_with: 'Google',
+        google_account_email: user && user.email ? user.email : '—',
+        google_email_verified: user && user.verified ? 'yes' : 'no',
+        google_user_id: user && user.uid ? user.uid : '—',
         primary_mobile: '+91 ' + digits(val('phone')),
         secondary_mobile: '+91 ' + digits(val('phone2')),
         delivery_address: addr,
@@ -621,6 +625,22 @@
       const io = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: 0.08 });
       rv.forEach((el) => io.observe(el));
     } else { rv.forEach((el) => el.classList.add('in')); }
+  })();
+  </script>
+
+  <script type="module">
+  /* Session guard: if the Google session has ended, send the customer back to sign in */
+  (async () => {
+    try {
+      const { firebaseConfig: cfg } = await import('./firebase-config.js');
+      if (!cfg || !cfg.apiKey || /^PASTE_/.test(cfg.apiKey)) return;
+      const V = '10.14.1';
+      const { initializeApp } = await import('https://www.gstatic.com/firebasejs/' + V + '/firebase-app.js');
+      const { getAuth, onAuthStateChanged } = await import('https://www.gstatic.com/firebasejs/' + V + '/firebase-auth.js');
+      onAuthStateChanged(getAuth(initializeApp(cfg)), (u) => {
+        if (!u) { try { localStorage.removeItem('upcycled_user'); } catch (e) { /* ignore */ } location.replace('login.html?next=details.html'); }
+      });
+    } catch (e) { /* offline or blocked: the page still works with the stored sign-in */ }
   })();
   </script>
 </body>
