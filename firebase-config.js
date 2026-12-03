@@ -6,8 +6,8 @@
    These values are meant to be public (they identify your project, they are not passwords).
    ========================================================= */
 export const firebaseConfig = {
-  apiKey: 'PASTE_API_KEY',
-  authDomain: 'PASTE_PROJECT_ID.firebaseapp.com',
-  projectId: 'PASTE_PROJECT_ID',
-  appId: 'PASTE_APP_ID'
+  apiKey: 'AIzaSyAkOomZa2bU38hfWfs-48CJ_xf-BCYKae4',
+  authDomain: 'zupcycled-cc329.firebaseapp.com',
+  projectId: 'zupcycled-cc329',
+  appId: '1:58447420679:web:8b85ca5565223f15c239a2'
 };
